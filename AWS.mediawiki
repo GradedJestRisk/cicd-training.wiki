@@ -9,8 +9,9 @@ Elastic Bean Stalk
 General:
 * Elastic Container Service
 * 1 Docker service  = 1 ECS task 
-* To describe one service, we'll perform one task definition
-* Dockerrun.aws.json will group all tasks definitions
+* to describe one service, we'll perform [https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#container_definitions ] one task definition 
+* to run several containers, we'll create a <code> Dockerrun.aws.json </code> file
+* this file will contains containers definitions, each container being defined with a tasks definition section
 <br/> 
 <br/> 
 Overview:
