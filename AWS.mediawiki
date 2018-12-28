@@ -1,5 +1,14 @@
 =General=
 Amazon Web Services
+
+= Create complex app =
+Overview:
+* create web app in EBS;
+* create redis in EC;
+* create postgres in RDS;
+* create security group;
+* assign security group to EBS/EC/RDS.
+
 = EBS =
 Elastic Bean Stalk
 == Run Docker container ==
@@ -34,7 +43,18 @@ General:
 * maintenance
 * security
 
+=== Create ===
+Steps:
+* redis
+* node type: t2.micro
+* number of replicas: 0
+* key subnet name
+* check all subnets
+
+
+
 ==RDS==
+
 General:
 * Relational Database Service
 * Postgres
@@ -43,7 +63,19 @@ General:
 * maintenance
 * security
 
+=== Create ===
+Steps:
+* postgres, eligible Free Tier
+* key instance name, username, password
+* check public accessibility is no
+* key database name
+
 
 = Security =
+== VPC ==
+Overview:
+* virtual Private Cloud = Isolated Network Zone
+* security groups =  firewall rules
+
 == IAM ==
 Identity Access Management
