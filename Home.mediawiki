@@ -37,4 +37,4 @@ CD requires of :
 CI and CD are easiest with virtualization, as it guarantee an identical execution context in all environments, reducing impedance mismatch. Operating-system-level virtualization offer better performance than complete VM, and image are smaller, causing it to be called "lightweight" virtualization.
 
 = Walking skeleton =
-CI/CD came from [http://wiki.c2.com/?ExtremeProgramming XP], where it was used to deliver into production as fast as possible. Freeman and Pryce recommend starting any project with a walking skeleton, eg. building the simplest possible app (king of hello-world) and sending it into production using CI/CD.
+CI/CD came from [http://wiki.c2.com/?ExtremeProgramming XP], where it was used to deliver into production as fast as possible. Freeman and Pryce in [ http://www.growing-object-oriented-software.com/ GOOSE] recommend starting any project with a walking skeleton, eg. building the simplest possible app (king of hello-world) and sending it into production using CI/CD.
