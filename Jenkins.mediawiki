@@ -1,0 +1,15 @@
+=Home=
+Home: ~/jenkins <br/>
+Workspace: workspace/<PROJECT_NAME> <br/>
+Project definition: jobs/<PROJECT_NAME>/config.xml <br/>
+
+=Pipeline=
+<pre>
+node{
+    stage 'check-out from GitHub'
+    git 'https://github.com/GradedJestRisk/spring-petclinic.git'
+    
+    stage 'compile'
+    sh 'mvn clean package'    
+}
+</pre>
