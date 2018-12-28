@@ -1,0 +1,207 @@
+=Overview=
+Architecture:
+* Docker Command Line Interface (CLI) / Client
+* Docker machine / server / daemon
+* Docker registry (eg: DockerHub)
+* Docker image
+* Docker container
+
+=Install=
+
+==Windows==
+Overview:
+* install [https://docs.docker.com/docker-for-windows/install/ Follow this] 
+* check <code> docker run hello-world </code>
+
+==Linux==
+Overview:
+* create group and add current user to id (if not done, would prevent you to build with Maven/Gradle)
+** sudo addgroup --system docker
+** sudo adduser $USER docker
+** newgrp docker
+* logOut/logIN
+* check <code> groups $USER </code> give you docker
+* install with snap <code> sudo snap install docker </code> <br/>
+* check  <code> sudo docker run hello-world </code>
+
+=Help=
+Overview:
+* cli: on parameter <code> docker command --help </code>
+* online: [https://docs.docker.com/engine/reference/commandline/docker/ Official Docker doc]
+
+=Image=
+Iterative process:
+* get from registry <code> docker pull <IMAGE_NAME> </code>
+* list all <code> docker image list </code>
+* build an image <code> docker build <BUILD_CONTEXT> </code>, give you a image id
+* build an tagged image <code> docker build -t <IMAGE_TAG> <BUILD_CONTEXT> </code>, <IMAGE_TAG> beings <DOCKER_ID>/<IMAGE_NAME>:<VERSION_NUMBER>
+
+==Build==
+
+Usual way:
+* get the previous (first) image
+* create a container
+* execute some command (mind the sequence to reduce unnecessary uncached rebuild)
+* snapshot the container into an (intermediate) image
+
+Alternative way:
+* start a container, with shell attached
+* execute some command in shell
+* open another terminal (outside docker) and get the container ID
+* execute <code> docker commit -c 'CMD ["<COMMAND>"]' <CONTAINER_ID> </code>
+
+==Structure==
+[Validate Dockerfile https://www.fromlatest.io]
+<br/>
+Dockerfile overview:
+* base (image) <code> FROM <BASE_IMAGE> </code>, eg <code> FROM alpine </code>
+* (make AWS EBS expose network port  <code> EXPORT <PORT> </code>, eg <code> EXPORT 80 </code>)
+* command  <code> RUN </code>, eg. <code> RUN apk add --update redis </code>
+* startup command  <code> CMD["<COMMAND>"] </code>, eg <code> CMD["redis-server"] </code>
+
+<pre>
+# XX phase
+FROM <BASE_IMAGE> (AS <PHASE_LABEL_1>)
+RUN <COMMAND>
+CMD ["<COMMAND>"] 
+
+# YY phase
+(FROM <BASE_IMAGE> (AS <PHASE_LABEL_2>)
+COPY --from=<PHASE_LABEL_1> <SOURCE_FOLDER> <TARGET_FOLDER>
+(CMD optional if base image initial command fits our needs )
+</pre>
+
+=Container=
+Overview:
+* get a shell <code> start -a busybox sh </code>
+* (create and) run a container <code> create </code>
+* start (an attached) container <code> start -a </code>
+* send a command to running container <code> exec  </code>
+* attach to a running container and send a command <code> exec -it </code>
+
+==Overview==
+List:
+* create a container <code> docker create <IMAGE_NAME> </code>
+* create an container from an image, and start the container <code> docker run <IMAGE_NAME> </code>
+* create an container from an image, start the container, run a command <code> docker run <IMAGE_NAME> <COMMAND></code>
+* (re) start a container
+** detached <code> docker start <CONTAINER_ID> </code>
+** attached to current shell <code> docker start -a <CONTAINER_ID> </code>
+** attached to current shell, executing a command <code> docker start -a <CONTAINER_ID> <COMMAND> </code>
+* send a command to a running container 
+** staying detached  <code> docker exec <CONTAINER_ID> <COMMAND> </code>
+** attach beforehand <code> docker exec -it <CONTAINER_ID> <COMMAND> </code>
+* get logs <code> docker logs <CONTAINER_ID> <COMMAND> </code>
+* attach container to current terminal <code> docker attach <CONTAINER_ID> <COMMAND> </code>
+* stop a container
+** gracefully <code> docker stop <CONTAINER_ID> </code>
+** forcefully <code> docker kill <CONTAINER_ID> </code>
+* list containers 
+** active <code> docker ps </code>
+** all <code> docker ps --all</code>
+
+==Run parameter==
+Overview:
+* map network  <code> docker run -p <LOCAL_MACHINE_PORT>/<CONTAINER_PORT> </code>
+* map filesystem <code> docker run -v <LOCAL_FOLDER>:<CONTAINER_FOLDER> </code>
+* do not map filesystem (exception) <code> docker run -v <PRESERVE_CONTAINER_FOLDER> </code>
+* map filesystem (full) <code> docker run v <LOCAL_FOLDER>:<CONTAINER_FOLDER> -v <PRESERVE_CONTAINER_FOLDER> </code>
+
+==Lost ?==
+Overview:
+* who am I ? <code> whoami </code>
+* where am I ? <code> head /etc/hostname </code>
+* am I in a container ? <code> head /proc/1/cgroup </code> docker means you're in a container, you'll get / otherwise
+* I want to go out ! Ctrl-D or <code> exit </code>
+
+==Cleanup==
+Remove:
+* stop all running containers <code> docker stop $(docker ps -q) </code>
+* remove inactive containers <code> docker rm $(docker ps -aq) </code>
+* all (but docker) <code> docker system prune </code>
+
+
+=Hello, world=
+==Stateless?==
+Steps
+* think about container instance
+** start an attached container with a shell 
+** create a file <code> touch test.txt </code>
+** exit
+** start an attached container with a shell 
+** ls to check if file exists
+* think about shell
+** create a (background detached) container with a shell <code> run -td -e FOO=bar busybox sh </code>
+** in a terminal, get a shell to the running container
+** check FOO is bar and change its value <code> FOO=barbar</code>
+** in another terminal, get a shell to the running container
+** check FOO </code>
+* think about fs
+** gentle way
+*** create a (background detached) container with a shell <code> run -td busybox sh </code>
+*** get a shell to the running container
+*** create a file <code> touch test.txt </code>
+*** exit
+*** get a shell to the running container
+*** ls
+** forceful way
+*** create a (background detached) container with a shell <code> run -td busybox sh </code>
+*** get a shell to the running container
+*** remove everything you can <code> rm -rf / </code>
+*** try to ls
+*** exit
+*** get a shell to the running container
+
+
+==Run interactive one-shot container==
+Steps:
+* mkdir docker-java
+* cd docker-java
+* vi Dockerfile 
+<pre>
+FROM java
+CMD java -version
+</pre>
+* docker build -t docker-java .
+* docker image ls
+* docker run -it docker-java
+
+== Run background container==
+Run background container (detached mode), -d, mapping ports (-p) between container and host:
+* <code> docker run -d -p 80:8080 -p 443:8443 jetty </code> wil give you a container id
+* look for container using <code> docker ps </code>
+<pre>
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                                         NAMES
+60aad7967123        jetty               "/docker-entrypoint.…"   13 seconds ago      Up 10 seconds       0.0.0.0:80->8080/tcp, 0.0.0.0:443->8443/tcp   flamboyant_hopper
+</pre>
+* check jetty's feedback on <code> localhost:80 </code>
+
+==Make it stateful: use volumes==
+
+==Integrate Docker with Maven/Gradle==
+Instead of building a java package, include it in a dedicated java Docker image:
+* <code> git clone https://github.com/arun-gupta/docker-java-sample.git </code> 
+* <code> cd docker-java-sample </code>
+* build image <code> mvn package -Pdocker </code> 
+* (you'll see the Dockerfile generated in log <code> Step 1/5 : FROM openjdk:latest </code>) 
+* run container <code> mvn install -Pdocker </code>
+You''l get
+<pre>
+[INFO] DOCKER> [hellojava:latest]: Start container 6038891f7f62
+603889> Hello World!
+</pre>
+* check image
+<pre>
+$ docker image ls
+REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
+hellojava           latest              1a1f4f90d06c        9 minutes ago       986MB
+(..)
+</pre>
+* check for container
+<pre>
+$ docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS                      PORTS               NAMES
+6767abd0e99b        1a1f4f90d06c        "/docker-java-sample…"   35 seconds ago      Exited (0) 33 seconds ago                       xenodochial_northcutt
+(..)
+</pre>
+
