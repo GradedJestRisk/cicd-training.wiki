@@ -1,0 +1,19 @@
+=General=
+Amazon Web Services
+= EBS =
+Elastic Bean Stalk
+= Run Docker container =
+<code> docker-compose.yml </code> file can't be used to run containers, because it contains build instructions, and we don't want to build anymore. EBS delegate container execution to ECS.
+
+= ECS = 
+Genreal:
+* Elastic Container Service
+* Docker service  = ECS task 
+* Task definition in Dockerrun.aws.json
+<br/> 
+<br/> 
+Overview:
+*
+== Dockerrun.aws.json ==
+<pre>
+</pre>
