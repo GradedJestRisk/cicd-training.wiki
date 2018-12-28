@@ -25,7 +25,11 @@ CI requires:
 ** build a new version
 ** publish a new version in a repository
 
-CD requires:
-* deployment server
+CD requires of :
+* deployment server to
 ** watch for new version in a repository
-** deploy it an en environment (test or production)
+** deploy it a test environment, enabling manual tests
+** when tests passed, deploy it to a production environment
+<br/>
+
+CI and CD are easiest with virtualization, as it guarantee an identical execution context in all environments, reducing impedance mismatch. Operating-system-level virtualization offer better performance than complete VM, and image are smaller, causing it to be called "lightweight" virtualization
