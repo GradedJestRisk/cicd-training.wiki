@@ -1,9 +1,16 @@
-=Home=
-Home: ~/jenkins <br/>
-Workspace: workspace/<PROJECT_NAME> <br/>
-Project definition: jobs/<PROJECT_NAME>/config.xml <br/>
+= Structure =
+Where to find:
+* home: ~/jenkins 
+* workspace: workspace/<PROJECT_NAME> 
+* project definition: jobs/<PROJECT_NAME>/config.xml 
 
-=Pipeline=
+= Pipeline =
+Overview:
+* define a step <code>stage <STEP_LABEL></code>
+* checkout-code <code> git <REPO_URL> </code>
+* launch command in a shell <code> sh <COMMAND> </code>
+
+== Template ==
 <pre>
 node{
     stage 'check-out from GitHub'
