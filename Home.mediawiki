@@ -1,5 +1,5 @@
 Welcome !
-
+= Continuous Integration (CI) =
 CI requires:
 * developer
 ** write unit test code
@@ -25,6 +25,7 @@ CI requires:
 ** build a new version
 ** publish a new version in a repository
 
+= Continuous Deployment (CD) =
 CD requires of :
 * deployment server to
 ** watch for new version in a repository
@@ -32,4 +33,8 @@ CD requires of :
 ** when tests passed, deploy it to a production environment
 <br/>
 
-CI and CD are easiest with virtualization, as it guarantee an identical execution context in all environments, reducing impedance mismatch. Operating-system-level virtualization offer better performance than complete VM, and image are smaller, causing it to be called "lightweight" virtualization
+= Virtualization = 
+CI and CD are easiest with virtualization, as it guarantee an identical execution context in all environments, reducing impedance mismatch. Operating-system-level virtualization offer better performance than complete VM, and image are smaller, causing it to be called "lightweight" virtualization.
+
+= Walking skeleton =
+CI/CD came from [http://wiki.c2.com/?ExtremeProgramming XP], where it was used to deliver into production as fast as possible. Freeman and Pryce recommend starting any project with a walking skeleton, eg. building the simplest possible app (king of hello-world) and sending it into production using CI/CD.
