@@ -1,4 +1,5 @@
 General:
-*AWS
-*Digital Ocean
-*Google Cloud
+* AWS
+* Digital Ocean
+* Google Cloud
+* VPC : Virtual Private Cloud
