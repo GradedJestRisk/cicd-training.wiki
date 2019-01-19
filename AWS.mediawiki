@@ -1,18 +1,40 @@
-=General=
-Amazon Web Services
+= AWS =
+== Overview ==
+Overview:
+* Amazon Web Services
+* provides on-demand cloud computing platforms to individuals, companies and governments, on a paid subscription basis. 
 
-= Create complex app =
+=EC2=
+General:
+* Elastic Compute Cloud 
+* allowing users to rent virtual computers on which to run their own computer application
+
+== Create simple app ==
+Overview:
+
+== Create complex app ==
 Overview:
 * create web app in EBS;
 * create redis in EC;
 * create postgres in RDS;
-* create security group;
+* create security group on default VPC;
 * assign security group to EBS/EC/RDS.
+* allow containers to know which ports/accounts to use by storing them in environment variable in EBS
 
 = EBS =
-Elastic Bean Stalk
+General:
+* Elastic Bean Stalk
+* an orchestration service for deploying infrastructure which orchestrates various AWS services
+
 == Run Docker container ==
 <code> docker-compose.yml </code> file can't be used to run containers, because it contains build instructions, and we don't want to build anymore. EBS delegate container execution to ECS.
+
+== Setting environment variable ==
+In instance, Software / Modify, Environment properties:
+* REDIS_HOST / URL (in EC, get primary endpoint, like muli-docker(...)amazonaws.com)
+* REDIS_PORT / 6379
+* REDIS_PORT / 6379
+* REDIS_PORT / 6379
 
 = ECS = 
 General:
@@ -35,33 +57,26 @@ Overview:
 </pre>
 =Data Services=
 
-==EC==
+== EC ==
 General:
 * Elastic Cache
 * Redis
-* scale
-* maintenance
-* security
+* good for: scale, maintenance, security
 
 === Create ===
 Steps:
+* name (multi-docker-redis)
 * redis
-* node type: t2.micro
+* node type: (cache.)t2.micro
 * number of replicas: 0
 * key subnet name
 * check all subnets
 
-
-
 ==RDS==
-
 General:
 * Relational Database Service
 * Postgres
-* automatic backups
-* scale
-* maintenance
-* security
+* good for: automatic backups, scale, maintenance, security
 
 === Create ===
 Steps:
@@ -70,12 +85,24 @@ Steps:
 * check public accessibility is no
 * key database name
 
-
 = Security =
+
 == VPC ==
 Overview:
-* virtual Private Cloud = Isolated Network Zone
-* security groups =  firewall rules
+* Virtual Private Cloud = isolated network zone
+* a default one is linked to each AWS account
+* security group =  group of allowed network access rules (firewall)
+
+=== Security group ===
+Steps:
+* Services / VPC
+* Security section on left zone
+* create a security group, let default VPC selected
+* allow between services : TCP - Port 5432-6379, source = security group
+* add this security group to EC
+* add this security group to RDS (Instances, end of page => section Details / Modify - section Network and Security + Continue)
+* add this security group to EBS ( enter Instance, left: Configuration, section Instances / Modify - check and Apply)
+* allow for incoming outside traffic : add inbound rules
 
 == IAM ==
 Identity Access Management
