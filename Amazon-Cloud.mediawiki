@@ -181,3 +181,6 @@ Steps:
 General:
 - Simple Storage Service
 - provides object storage through a web service interface
+
+= AKS=
+Amazon elastic container Service for Kubernetes
