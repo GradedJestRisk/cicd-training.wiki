@@ -6,11 +6,33 @@ Overview:
 ** local: minikube
 ** cloud:
 *** Amazon EKS
-*** Google GKE 
-
-Structure
+*** Google GKE
+ 
+= Structure =
+Overview
 * request
 * load balancer
 * cluster
 ** master: VM
 ** node : VM, can run one to many container
+
+= Install =
+[https://kubernetes.io/docs/tasks/tools/install-kubectl/ Official]
+
+Overview :
+* kubectl (snap install --classic kubectl)
+* local mode
+** VM driver
+** minikube
+*** install (snap install minikube) 
+*** test (minikube --vm-driver=none start)
+
+= Create cluster =
+== Local ==
+minikube
+
+== Managed ==
+
+
+= Manage cluster =
+kubectl
