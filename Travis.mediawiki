@@ -11,6 +11,7 @@ Overview:
 
 
 ==template==
+Structure
 <pre>
 sudo: required
 services:
@@ -29,7 +30,7 @@ deploy:
         (..)
 </pre>
 
-Build a docker image, and deploy it to ASW BS
+Sample: Build a docker image, and deploy it to ASW BS
 <pre>
 sudo: required
 services:
@@ -52,4 +53,3 @@ deploy:
         secret_access_key:
                 secure: $AWS_SECRET_KEY
 </pre>
-
