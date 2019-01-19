@@ -20,6 +20,9 @@ Overview:
 * create security group on default VPC;
 * assign security group to EBS/EC/RDS.
 * allow containers to know which ports/accounts to use by storing them in environment variable in EBS
+* create access keys in IAM
+* add them to Travis CI as environment variables (AWS_ACCESS_KEY, AWS_SECRET_KEY)
+* add deploy section in .travis.yml
 
 = EBS =
 General:
@@ -31,10 +34,14 @@ General:
 
 == Setting environment variable ==
 In instance, Software / Modify, Environment properties:
-* REDIS_HOST / URL (in EC, get primary endpoint, like muli-docker(...)amazonaws.com)
+* REDIS_HOST / URL (in EC, get primary endpoint, like multi-docker(...)amazonaws.com)
 * REDIS_PORT / 6379
-* REDIS_PORT / 6379
-* REDIS_PORT / 6379
+* PGUSER / postgres
+* PGPASSWORD / <PASSWORD>
+* PGHOST / URL (in RDS, get primary endpoint, like multi-docker(...).rds.amazonaws.com)
+* PGDATABASE / fibvalues
+* PGPORT / 5432
+Apply
 
 = ECS = 
 General:
@@ -81,9 +88,9 @@ General:
 === Create ===
 Steps:
 * postgres, eligible Free Tier
-* key instance name, username, password
+* key instance name (?), username (postgres), password
 * check public accessibility is no
-* key database name
+* key database name (fibvalues)
 
 = Security =
 
@@ -106,3 +113,15 @@ Steps:
 
 == IAM ==
 Identity Access Management
+
+=== Add access key ===
+Steps:
+* Left Users, Add user, name (multi-docker-deployer), programatic access, Permissions
+* Attach existing policy, add all beanstalk
+* Next review, Create User
+* Get ID and Secret
+
+== S3 ==
+General:
+- Simple Storage Service
+- provides object storage through a web service interface
