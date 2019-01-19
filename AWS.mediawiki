@@ -23,6 +23,10 @@ Overview:
 * create access keys in IAM
 * add them to Travis CI as environment variables (AWS_ACCESS_KEY, AWS_SECRET_KEY)
 * add deploy section in .travis.yml
+* trigger build
+* EBS: check instance status and Logs / Last 100 lines
+* get URL and try it
+* modify app and check if redeployed succesfully
 
 Dockerrun.aws.json => Build a docker multi-container images, push them to DockerHub, deploy them to ASW BS
 <pre>
@@ -67,6 +71,13 @@ Dockerrun.aws.json => Build a docker multi-container images, push them to Docker
   ]
 }
 </pre>
+
+Clean-up :
+* delete EBS application;
+* RDS: Instance, select and Delete - no final snapshot
+* delete ECS
+* delete 3 security group (multi-docker + rds)
+* delete deployer user
 
 
 = EBS =
