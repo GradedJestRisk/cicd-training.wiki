@@ -26,7 +26,7 @@ Overview :
 
 == minikube / local cluster ==
 Overview:
-* install VM tool (is this mandatory ?), here KVM ([https://linuxconfig.org/install-and-set-up-kvm-on-ubuntu-18-04-bionic-beaver-linux -  See here])
+* install VM tool (is this mandatory ?), here KVM ([https://linuxconfig.org/install-and-set-up-kvm-on-ubuntu-18-04-bionic-beaver-linux See here])
 * install VM driver, here KVM 2 ([ https://github.com/kubernetes/minikube/blob/master/docs/drivers.md#kvm-driver See here])
 * install minikube ( did not worked for me trough snap - fall back to binary)
 <pre>
@@ -44,6 +44,9 @@ Starting cluster components...
 (..)
 Everything looks great. Please enjoy minikube!
 </pre>
+* check minikube is running ( <code> minikube status </code>, you'll get <code> kubectl: Correctly Configured: pointing to minikube-vm at 192.168.39.195 </code>)
+* check minikube can be reached by CLI (<code> kubectl cluster-info </code>, you'll get <code> Kubernetes master is running at https://192.168.39.195:8443 </code>)
+
 
 = Create cluster =
 == Local ==
