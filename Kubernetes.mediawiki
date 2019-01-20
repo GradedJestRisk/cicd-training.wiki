@@ -22,10 +22,10 @@ Overview
 Overview :
 * kubectl (snap install --classic kubectl)
 * local mode
-** VM driver
+** VM driver (sudo apt-get install virtualbox)
 ** minikube
 *** install (snap install minikube) 
-*** test (minikube --vm-driver=none start)
+*** test (minikube start)
 
 = Create cluster =
 == Local ==
