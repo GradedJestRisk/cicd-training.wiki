@@ -1,3 +1,4 @@
+= with Stephen Grider =
 [https://www.udemy.com/docker-and-kubernetes-the-complete-guide/learn/v4/t/lecture/11437394?start=0 Course link]
 
 Covers:
