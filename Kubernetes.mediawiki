@@ -19,18 +19,21 @@ Overview
 = Install =
 [https://kubernetes.io/docs/tasks/tools/install-kubectl/ Official]
 
+== kubectl / Kubernetes CLI ==
 Overview :
-* kubectl (snap install --classic kubectl)
-* local mode
-** VM tool, here KVM ([https://linuxconfig.org/install-and-set-up-kvm-on-ubuntu-18-04-bionic-beaver-linux -  See here])
-** VM driver, here KVM 2 ([ https://github.com/kubernetes/minikube/blob/master/docs/drivers.md#kvm-driver See here])
-** minikube
-*** install ( did not worked for me trough snap - used curl)
+* install (snap install --classic kubectl)
+* test (kubectl version)
+
+== minikube / local cluster ==
+Overview:
+* install VM tool (is this mandatory ?), here KVM ([https://linuxconfig.org/install-and-set-up-kvm-on-ubuntu-18-04-bionic-beaver-linux -  See here])
+* install VM driver, here KVM 2 ([ https://github.com/kubernetes/minikube/blob/master/docs/drivers.md#kvm-driver See here])
+* install minikube ( did not worked for me trough snap - fall back to binary)
 <pre>
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 \
   && sudo install minikube-linux-amd64 /usr/local/bin/minikube) 
 </pre>
-*** test ( minikube start --vm-driver kvm2 ), you'll get 
+* test ( minikube start --vm-driver kvm2 ), you'll get 
 <pre> 
 Starting local Kubernetes v1.13.2 cluster...
 Starting VM...
