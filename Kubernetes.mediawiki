@@ -22,10 +22,25 @@ Overview
 Overview :
 * kubectl (snap install --classic kubectl)
 * local mode
-** VM driver (sudo apt-get install virtualbox)
+** VM tool, here KVM ([https://linuxconfig.org/install-and-set-up-kvm-on-ubuntu-18-04-bionic-beaver-linux -  See here])
+** VM driver, here KVM 2 ([ https://github.com/kubernetes/minikube/blob/master/docs/drivers.md#kvm-driver See here])
 ** minikube
-*** install (snap install minikube) 
-*** test (minikube start)
+*** install ( did not worked for me trough snap - used curl)
+<pre>
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 \
+  && sudo install minikube-linux-amd64 /usr/local/bin/minikube) 
+</pre>
+*** test ( minikube start --vm-driver kvm2 ), you'll get 
+<pre> 
+Starting local Kubernetes v1.13.2 cluster...
+Starting VM...
+Downloading Minikube ISO
+ 181.48 MB / 181.48 MB [============================================] 100.00% 0s
+(..)
+Starting cluster components...
+(..)
+Everything looks great. Please enjoy minikube!
+</pre>
 
 = Create cluster =
 == Local ==
