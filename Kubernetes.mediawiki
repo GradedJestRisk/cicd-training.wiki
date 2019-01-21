@@ -1,4 +1,6 @@
 = General =
+
+== Overview ==
 Overview:
 * use to scale applications
 * application that need to scale not a whole set of containers (AWS EBS does this), but containers indepedently
@@ -7,7 +9,21 @@ Overview:
 ** cloud:
 *** Amazon EKS
 *** Google GKE
- 
+
+== Not docker-compose ==
+What docker-compose did for us, and Kubernetes will NOT do:
+* build images from Dockerfile
+* share network among all containers in docker-compose.yml
+
+== objects==
+Overview, depends on api group:
+* apiVersion: v1
+** pod : run a container
+** service : set up networking
+* apiVersion: apps/v1
+
+
+
 = Structure =
 Overview
 * request
