@@ -18,11 +18,13 @@ What docker-compose did for us, and Kubernetes will NOT do:
 == objects==
 Overview, depends on api group:
 * apiVersion: v1
-** pod : run a container
+** pod : run (one or more) container, usually a group of related containers that can't work without each other. Smallest deployable unit.
 ** service : set up networking
+*** NodePort: (dev) expose port outside of pod
+*** Ingress
+*** Load Balancer
+*** Cluster IP
 * apiVersion: apps/v1
-
-
 
 = Structure =
 Overview
@@ -30,7 +32,7 @@ Overview
 * load balancer
 * cluster
 ** master: VM
-** node : VM, can run one to many container
+** node : VM, can run one mode. Smallest executable unit ?
 
 = Install =
 [https://kubernetes.io/docs/tasks/tools/install-kubectl/ Official]
