@@ -42,6 +42,8 @@ Overview :
 * install (snap install --classic kubectl)
 * test (kubectl version)
 
+
+
 == minikube / local cluster ==
 Overview:
 * install VM tool (is this mandatory ?), here KVM ([https://linuxconfig.org/install-and-set-up-kvm-on-ubuntu-18-04-bionic-beaver-linux See here])
@@ -65,13 +67,44 @@ Everything looks great. Please enjoy minikube!
 * check minikube is running ( <code> minikube status </code>, you'll get <code> kubectl: Correctly Configured: pointing to minikube-vm at 192.168.39.195 </code>)
 * check minikube can be reached by CLI (<code> kubectl cluster-info </code>, you'll get <code> Kubernetes master is running at https://192.168.39.195:8443 </code>)
 
+= Pod =
+Associate a label - key/value pair
+<code>
+labels
+   component: web
+<code>
+
+= Service =
+== Node Port (DEV ONLY)  ==
+Refer to a label (label selector) - key/value pair
+<code>
+selector
+   component: web
+<code>
+
+<br/>
+
+===spec===
+port:
+* node(Port) : used by browser to access application, outside of the node (eg: real network) 30 000 - 32 767
+* target(Port) : used by service to access pod, same as in pod/containerPort  (eg: container network)
+* (Pods)port : used by other pods (eg: k8s network)
+
+
 
 = Create cluster =
 == Local ==
-minikube
-
+Overview
+* create: minikube start
+* get ip: minikube ip
+* delete: minikube delete
 == Managed ==
 
 
 = Manage cluster =
-kubectl
+kubectl:
+* load configuration file <code> kubectl apply -f <PATH> </code>
+* get status <code> kubectl get <OBJECT_TYPE> </code> => PORTS is (Pods)port / nodePort
+** object name 
+** pods
+** services
