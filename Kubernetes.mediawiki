@@ -18,6 +18,14 @@ What docker-compose did for us, and Kubernetes will NOT do:
 * build images from Dockerfile
 * share network among all containers in docker-compose.yml
 
+= Structure =
+Overview
+* request
+* load balancer
+* cluster
+** master: VM
+** node : VM, can run one mode. Smallest executable unit ?
+
 == objects==
 Overview, depends on api group:
 * apiVersion: v1
@@ -28,14 +36,6 @@ Overview, depends on api group:
 *** Load Balancer
 *** Cluster IP
 * apiVersion: apps/v1
-
-= Structure =
-Overview
-* request
-* load balancer
-* cluster
-** master: VM
-** node : VM, can run one mode. Smallest executable unit ?
 
 = Install =
 [https://kubernetes.io/docs/tasks/tools/install-kubectl/ Official]
