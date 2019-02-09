@@ -2,11 +2,14 @@
 
 == Overview ==
 Overview:
-* use to scale applications
-* application that need to scale not a whole set of containers (AWS EBS does this), but containers indepedently
-* 2 ways:
-** local: minikube
-** cloud:
+* goal: scale applications, but not a whole set of containers (AWS EBS does this) => run containers according to container type (eg: 3 web-server containers, 1 database container) 
+* path: orchestrate containers, using different strategies
+* 2 way to control k8s:
+** imperative: issue commands (do this)
+** declarative: issue needs (i need this, do whatever you can to get it)
+* 2 ways do run:
+** dedicated machine: minikube
+** cloud (server cluster):
 *** Amazon EKS
 *** Google GKE
 
@@ -69,20 +72,20 @@ Everything looks great. Please enjoy minikube!
 
 = Pod =
 Associate a label - key/value pair
-<code>
+<pre>
 labels
    component: web
-<code>
+</pre>
 
 = Service =
 == Node Port (DEV ONLY)  ==
 Refer to a label (label selector) - key/value pair
+<pre>
 <code>
 selector
    component: web
 <code>
-
-<br/>
+</pre>
 
 ===spec===
 port:
@@ -92,17 +95,21 @@ port:
 
 
 
-= Create cluster =
-== Local ==
+= Cluster =
+== create==
+=== Local ===
 Overview
 * create: minikube start
 * get ip: minikube ip
 * delete: minikube delete
-== Managed ==
+=== Managed ===
 
+==== AWS ====
+====Google====
 
-= Manage cluster =
-kubectl:
+== Manage ==
+Overview
+* get ip <code> minikube ip </code>
 * load configuration file <code> kubectl apply -f <PATH> </code>
 * get status <code> kubectl get <OBJECT_TYPE> </code> => PORTS is (Pods)port / nodePort
 ** object name 
