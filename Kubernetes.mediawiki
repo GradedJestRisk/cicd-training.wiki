@@ -29,13 +29,18 @@ Overview
 == objects==
 Overview, depends on api group:
 * apiVersion: v1
-** pod : run (one or more) container, usually a group of related containers that can't work without each other. Smallest deployable unit.
+** pod : run (one or more) container, usually a group of related containers that can't work without each other. Smallest runnable unit. Cannot be updated online (apart from container image), so generally encapsulated in deployment. Single use reserved for development purpose. 
+
+
 ** service : set up networking
 *** NodePort: (dev) expose port outside of pod
 *** Ingress
 *** Load Balancer
 *** Cluster IP
+
 * apiVersion: apps/v1
+** deployment:
+run a group of related pods. Can be updated online. Use a pod template (implicit pod creation)
 
 = Install =
 [https://kubernetes.io/docs/tasks/tools/install-kubectl/ Official]
@@ -43,14 +48,19 @@ Overview, depends on api group:
 == kubectl / Kubernetes CLI ==
 Overview :
 * install (snap install --classic kubectl)
-* test (kubectl version)
-
+* add auto-completion:
+** run <code> sudo apt-get install bash-completion </code>
+** add to ~.bashrc <code> source <(kubectl completion bash) </code>
+* test 
+** kubectl version
+** kubectl +TAB should give <code> annotate  auth  config  </code>
 
 
 == minikube / local cluster ==
 Overview:
 * install VM tool (is this mandatory ?), here KVM ([https://linuxconfig.org/install-and-set-up-kvm-on-ubuntu-18-04-bionic-beaver-linux See here])
 * install VM driver, here KVM 2 ([ https://github.com/kubernetes/minikube/blob/master/docs/drivers.md#kvm-driver See here])
+</pre>
 * install minikube ( did not worked for me trough snap - fall back to binary)
 <pre>
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 \
@@ -70,30 +80,6 @@ Everything looks great. Please enjoy minikube!
 * check minikube is running ( <code> minikube status </code>, you'll get <code> kubectl: Correctly Configured: pointing to minikube-vm at 192.168.39.195 </code>)
 * check minikube can be reached by CLI (<code> kubectl cluster-info </code>, you'll get <code> Kubernetes master is running at https://192.168.39.195:8443 </code>)
 
-= Pod =
-Associate a label - key/value pair
-<pre>
-labels
-   component: web
-</pre>
-
-= Service =
-== Node Port (DEV ONLY)  ==
-Refer to a label (label selector) - key/value pair
-<pre>
-<code>
-selector
-   component: web
-<code>
-</pre>
-
-===spec===
-port:
-* node(Port) : used by browser to access application, outside of the node (eg: real network) 30 000 - 32 767
-* target(Port) : used by service to access pod, same as in pod/containerPort  (eg: container network)
-* (Pods)port : used by other pods (eg: k8s network)
-
-
 
 = Cluster =
 == create==
@@ -111,7 +97,115 @@ Overview
 Overview
 * get ip <code> minikube ip </code>
 * load configuration file <code> kubectl apply -f <PATH> </code>
-* get status <code> kubectl get <OBJECT_TYPE> </code> => PORTS is (Pods)port / nodePort
+* get status <code> kubectl get <OBJECT_TYPE> (-o wide) </code> 
 ** object name 
-** pods
+** pods => PORTS is (Pods)port / nodePort
 ** services
+* get more details: <code> kubectl describe <OBJECT_TYPE> (<OBJECT_NAME>) </code>
+* delete an object, based on:
+** name <code> kubectl delete <OBJECT_TYPE> <OBJECT_NAME>
+** configuration file <code> kubectl delete -f <CONFIG_FILE>
+
+= Pod =
+== configuration file ==
+
+=== structure  ===
+<pre>
+labels
+   component: web
+</pre>
+
+=== rules ===
+Associate a label - key/value pair
+
+
+
+
+== status ==
+
+Main
+<pre>
+$ kubectl get pods 
+NAME                                 READY   STATUS    RESTARTS   AGE
+client-deployment-78b59f8c49-2fd78   1/1     Running   0          6m41s
+client-deployment-78b59f8c49-9krhc   1/1     Running   0          6m38s
+</pre>
+
+Include IP, use <code> -o wide </code>
+<pre>
+$ kubectl get pods -o wide
+NAME                                 READY   STATUS    RESTARTS   AGE    IP            NODE       NOMINATED NODE   READINESS GATES
+client-deployment-78b59f8c49-2fd78   1/1     Running   0          5m4s   172.17.0.12   minikube   <none>           <none>
+client-deployment-78b59f8c49-9krhc   1/1     Running   0          5m1s   172.17.0.9    minikube   <none>           <none>
+</pre>
+
+
+
+
+= Service =
+== Node Port (DEV ONLY)  ==
+
+=== configuration file ====
+
+==== structure  ====
+<pre>
+
+</pre>
+
+==== rules ====
+Refer to a label (label selector) - key/value pair
+port:
+* node(Port) : used by browser to access application, outside of the node (eg: real network) 30 000 - 32 767
+* target(Port) : used by service to access pod, same as in pod/containerPort  (eg: container network)
+* (Pods)port : used by other pods (eg: k8s network)
+
+
+
+= Deployment =
+
+== configuration file==
+
+=== structure  ===
+<pre>
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+        name: <DEPLOYMENT_NAME>
+spec:
+        replicas: 1
+        selector:
+                matchLabels:
+                        component: <POD_NAME>
+                # Node template start here    
+                template:
+                        metadata:
+                                labels:
+                                       component: <POD_NAME>
+                        spec:
+                                containers:
+                                        - name: <NAME>
+                                          image: <DOCKER_IMAGE_PATH>
+                                          ports:
+                                                  - containerPort: <PORT>
+</pre> 
+
+=== rules ===
+
+== status ==
+
+Main
+<pre>
+$ kubectl get deployments 
+NAME                READY   UP-TO-DATE   AVAILABLE   AGE
+client-deployment   5/5     5            5           44m
+</pre>
+
+Include images, use <code> -o wide </code>
+<pre>
+$ kubectl get deployments -o wide
+NAME                READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                       SELECTOR
+client-deployment   5/5     5            5           44m   client       stephengrider/multi-worker   component=web
+</pre>
+
+
+
