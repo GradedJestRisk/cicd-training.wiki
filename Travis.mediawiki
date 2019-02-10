@@ -1,3 +1,6 @@
+= General =
+[ https://devhints.io/travis Cheatsheet ]
+
 = Environment variables =
 Used for secrets:
 * defined in repository'settings
