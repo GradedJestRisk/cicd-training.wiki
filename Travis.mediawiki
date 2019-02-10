@@ -1,16 +1,20 @@
-=General=
-Overview:
-* environment variables are in repository' settings
-* check .travis.yml syntax is valid <code> travis lint .travis.yml </code>
-*
+= Environment variables =
+Used for secrets:
+* defined in repository'settings
+* [http://www.tldp.org/LDP/abs/html/special-chars.html escape all special characters with backslash]
 
-= Travis file  (.travis.yml)=
-Overview:
-* login DockerHub: define variables (escape special character !) and add <code> echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_ID" --password-stdin  </code>
-* push image to DockerHub <code> docker push <TAG> </code>
+= Travis file  (.travis.yml) =
 
+Always check .travis.yml file: if invalid, no build will be triggered..
+* locally: <code> travis lint .travis.yml </code>, you should get <code> Hooray, .travis.yml looks valid :) </code>
+* with web [http://www.yamllint.com/ YAML linter] - but you will just have YAML checked, not Travis-specific markups
 
-==template==
+== Steps ==
+Overview
+* login DockerHub: use environment variables <code> echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_ID" --password-stdin  </code>
+* push image to DockerHub: <code> docker push <TAG> </code>
+
+== Template ==
 Structure
 <pre>
 sudo: required
