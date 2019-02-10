@@ -1,5 +1,7 @@
 = General =
-[ https://devhints.io/travis Cheatsheet ]
+Overview:
+* install CLI ? with <code> gem install travis </code>
+* [ https://devhints.io/travis Cheatsheet ]
 
 = Environment variables =
 Used for secrets:
