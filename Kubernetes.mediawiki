@@ -88,6 +88,18 @@ Overview
 * create: minikube start
 * get ip: minikube ip
 * delete: minikube delete
+
+==== Docker CLI ====
+To connect docker CLI connect to docker daemon inside minikube : <code> eval(minikube docker-env) </code>
+<br/>
+If you get the following message <code> could not read CA certificate "/home/gradedjestrisk/.minikube/certs/ca.pem": open /home/XXX/.minikube/certs/ca.pem: permission denied </code>, try:
+* <code> sudo vi /var/lib/snapd/apparmor/profiles/snap.docker.docker </code>
+* find an appropriate location, eg in "Miscellaneous accesses" section
+* between 2 lines, add <code> owner @{HOME}/.minikube/certs/* r, </code>
+* run <code> sudo apparmor_parser -r /var/lib/snapd/apparmor/profiles/snap.docker.docker </code>
+* [https://github.com/kubernetes/minikube/issues/3083 original post here]
+
+
 === Managed ===
 
 ==== AWS ====
@@ -204,5 +216,9 @@ NAME                READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES  
 client-deployment   5/5     5            5           44m   client       stephengrider/multi-worker   component=web
 </pre>
 
+= Imperative =
+Overview:
+* change property: <code> kubectl set <PROPERTY_NAME> <OBJECT_TYPE>/<OBJECT_NAME> <CONTAINER_NAME>= <VALUE> </code>
+* change container image to be used in a deployment: <code> kubectl set image deployment/client-deployment client=gradedjestrisk/multi-client:1 </code>
 
 
