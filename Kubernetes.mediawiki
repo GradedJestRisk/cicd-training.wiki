@@ -103,8 +103,8 @@ Overview
 ** services
 * get more details: <code> kubectl describe <OBJECT_TYPE> (<OBJECT_NAME>) </code>
 * delete an object, based on:
-** name <code> kubectl delete <OBJECT_TYPE> <OBJECT_NAME>
-** configuration file <code> kubectl delete -f <CONFIG_FILE>
+** name <code> kubectl delete <OBJECT_TYPE> <OBJECT_NAME> </code>
+** configuration file <code> kubectl delete -f <CONFIG_FILE> </code>
 
 = Pod =
 == configuration file ==
@@ -117,9 +117,6 @@ labels
 
 === rules ===
 Associate a label - key/value pair
-
-
-
 
 == status ==
 
