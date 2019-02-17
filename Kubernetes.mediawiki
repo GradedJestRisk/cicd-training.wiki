@@ -117,7 +117,7 @@ Overview
 * delete an object, based on:
 ** name <code> kubectl delete <OBJECT_TYPE> <OBJECT_NAME> </code>
 ** configuration file <code> kubectl delete -f <CONFIG_FILE> </code>
-
+* execute a command in pod's running container <code> kubectl exec -it <POD_NAME> <COMMAND> </code>
 = Pod =
 == configuration file ==
 
