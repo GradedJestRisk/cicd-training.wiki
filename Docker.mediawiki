@@ -205,3 +205,12 @@ CONTAINER ID        IMAGE               COMMAND                  CREATED        
 (..)
 </pre>
 
+= CLI =
+To connect to a different host, alter <code> DOCKER_HOST </code> variable.
+Sample when using TLS for kubernetes:
+<pre>
+export DOCKER_TLS_VERIFY="1"
+export DOCKER_HOST="tcp://192.168.39.233:2376"
+export DOCKER_CERT_PATH="/home/gradedjestrisk/.minikube/certs"
+export DOCKER_API_VERSION="1.35"
+</pre>
