@@ -38,3 +38,10 @@ CI and CD are easiest with virtualization, as it guarantee an identical executio
 
 = Walking skeleton =
 CI/CD came from [http://wiki.c2.com/?ExtremeProgramming XP], where it was used to deliver into production as fast as possible. Freeman and Pryce in [ http://www.growing-object-oriented-software.com/ GOOSE] recommend starting any project with a [http://wiki.c2.com/?WalkingSkeleton walking skeleton], eg. building the simplest possible app (king of hello-world) and sending it into production using CI/CD. 
+
+= Continuous Delivery (??) =
+When there's no automated tests, there's no CI/CD. 
+One solution remais: automate build and deploy. There's no continuity any more.
+Manually trigger the build and deploy to an environment.
+
+
