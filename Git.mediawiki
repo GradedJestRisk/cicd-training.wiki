@@ -270,5 +270,23 @@ Get all repositories (= find all .git folders):
 
 Show git location in git-bash <code>where git.exe </code>
 
+== Commit template ==
+
+Add template
+<pre>
+echo "Feature - Symptom - Cause " > .gitCommitTemplate
+git config --global commit.template .gitCommitTemplate
+</pre>
+
+Save last commit
+<pre>
+vi .git/hooks/post-commit
+
+#!/bin/sh
+printf "`git log -1 --pretty=%s`" > .gitmessage.txt
+
+chmod +x .git/hooks/post-commit
+</pre>
+
 = GUIs =
 [ https://git-fork.com/ Fork]
