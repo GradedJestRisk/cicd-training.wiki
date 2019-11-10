@@ -102,10 +102,10 @@ List:
 
 ==Run parameter==
 Overview:
-* map network  <code> docker run -p <LOCAL_MACHINE_PORT>/<CONTAINER_PORT> </code>
-* map filesystem <code> docker run -v <LOCAL_FOLDER>:<CONTAINER_FOLDER> </code>
+* map network  (v stands for port) <code> docker run -p <LOCAL_MACHINE_PORT>/<CONTAINER_PORT> </code>
+* map filesystem (v stands for volume) <code> docker run -v <LOCAL_FOLDER>:<CONTAINER_FOLDER> </code>
 * do not map filesystem (exception) <code> docker run -v <PRESERVE_CONTAINER_FOLDER> </code>
-* map filesystem (full) <code> docker run v <LOCAL_FOLDER>:<CONTAINER_FOLDER> -v <PRESERVE_CONTAINER_FOLDER> </code>
+* map filesystem (full) <code> docker run -v <LOCAL_FOLDER>:<CONTAINER_FOLDER> -v <PRESERVE_CONTAINER_FOLDER> </code>
 
 ==Lost ?==
 Overview:
@@ -114,15 +114,15 @@ Overview:
 * am I in a container ? <code> head /proc/1/cgroup </code> docker means you're in a container, you'll get / otherwise
 * I want to go out ! Ctrl-D or <code> exit </code>
 
-==Cleanup==
+== Cleanup ==
 Remove:
 * stop all running containers <code> docker stop $(docker ps -q) </code>
 * remove inactive containers <code> docker rm $(docker ps -aq) </code>
 * all (but docker) <code> docker system prune </code>
 
 
-=Hello, world=
-==Stateless?==
+= Hello, world =
+== Stateless? ==
 Steps
 * think about container instance
 ** start an attached container with a shell 
@@ -213,4 +213,25 @@ export DOCKER_TLS_VERIFY="1"
 export DOCKER_HOST="tcp://192.168.39.233:2376"
 export DOCKER_CERT_PATH="/home/gradedjestrisk/.minikube/certs"
 export DOCKER_API_VERSION="1.35"
+</pre>
+
+= Volume = 
+Short: a mount point to local FS, mapped to container FS
+
+Overview:
+* create : <code> docker volume create </code>
+* get local FS folder: <code> docker volume inspect <VOLUME_NAME> </code>
+* list all volumes: <code> docker volumes ls </code>
+* remove a volume: <code> docker volume rm <VOLUME_NAME></code>
+* remove all unused volumes : <code> docker volume prune </code>
+* : <code> </code>
+
+== Hello, docker ==
+
+<pre>
+docker volume create test_volume
+docker run -it -v test_volume:/data alpine /bin/sh
+touch /data/README.md
+docker volume inspect test_volume
+sudo ls <MOUNTPOINT>
 </pre>
