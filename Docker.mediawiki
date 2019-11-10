@@ -217,6 +217,7 @@ export DOCKER_API_VERSION="1.35"
 
 = Volume = 
 Short: a mount point to local FS, mapped to container FS
+[https://codeblog.dotsandbrackets.com/persistent-data-docker-volumes/ ]
 
 Overview:
 * create : <code> docker volume create </code>
@@ -225,6 +226,22 @@ Overview:
 * remove a volume: <code> docker volume rm <VOLUME_NAME></code>
 * remove all unused volumes : <code> docker volume prune </code>
 * : <code> </code>
+
+== Implicit volume creation ==
+[ https://codeblog.dotsandbrackets.com/persistent-data-docker-volumes/ Details here] 
+
+=== Short ===
+MySQL [ https://github.com/docker-library/mysql/blob/eeb0c33dfcad3db46a0dfb24c352d2a1601c7667/8.0/Dockerfile dockerfile ] contains <code> VOLUME /var/lib/mysql </code>
+
+At first container startup, Docker
+* generate a unique volume name (64 bytes long)
+* create new mount directory (a volume) in host FS  (usually: /var/lib/docker/volumes/<VOLUME_NAME>)
+* copy whatever container had in /var/lib/mysql to the volume
+Afterwards
+* will use the content from the volume, not container’s FS
+
+=== Full ===
+VOLUME /var/lib/mysql creates a new volume attached to /var/lib/mysql. It behaves slightly like a regular directory mount, but actually is not quite the same. Whenever Docker sees a volume declaration, it’ll generate a unique 64 byte name for it, create new mount directory (a volume) in host FS –  /var/lib/docker/volumes/%name%, and when container starts the first time, unlike with regular host directory mounts, it’ll copy whatever container had in /var/lib/mysql to the volume, and after that will use the content from the volume, not container’s FS. That has an important implication: when I create a container from newer mysql image that also has newer content in /var/lib/mysql, if the volume already exists, that new content will be ignored.
 
 == Hello, docker ==
 
