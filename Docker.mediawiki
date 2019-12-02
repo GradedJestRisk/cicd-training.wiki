@@ -6,14 +6,14 @@ Architecture:
 * Docker image
 * Docker container
 
-=Install=
+= Install =
 
-==Windows==
+== Windows ==
 Overview:
 * install [https://docs.docker.com/docker-for-windows/install/ Follow this] 
 * check <code> docker run hello-world </code>
 
-==Linux==
+== Linux ==
 Overview:
 * create group and add current user to id (if not done, would prevent you to build with Maven/Gradle)
 ** sudo addgroup --system docker
@@ -24,7 +24,15 @@ Overview:
 * install with snap <code> sudo snap install docker </code> <br/>
 * check  <code> sudo docker run hello-world </code>
 
-=Help=
+Problem after reboot:
+* check docker status: <code> journalctl -u snap.docker.dockerd.service -b </code>
+* you may get <code> Error starting daemon: pid file found, ensure docker is not running or delete /var/snap/docker/423/run/docker.pid </code>
+* remove file docker.pid
+* restart : <code> sudo service snap.docker.dockerd  start </code>
+
+
+
+= Hel p=
 Overview:
 * cli: on parameter <code> docker command --help </code>
 * online: [https://docs.docker.com/engine/reference/commandline/docker/ Official Docker doc]
