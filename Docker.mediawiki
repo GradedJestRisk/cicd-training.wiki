@@ -32,19 +32,19 @@ Problem after reboot:
 
 
 
-= Hel p=
+= Help =
 Overview:
 * cli: on parameter <code> docker command --help </code>
 * online: [https://docs.docker.com/engine/reference/commandline/docker/ Official Docker doc]
 
-=Image=
+= Image =
 Iterative process:
 * get from registry <code> docker pull <IMAGE_NAME> </code>
 * list all <code> docker image list </code>
 * build an image <code> docker build <BUILD_CONTEXT> </code>, give you a image id
 * build an tagged image <code> docker build -t <IMAGE_TAG> <BUILD_CONTEXT> </code>, <IMAGE_TAG> beings <DOCKER_ID>/<IMAGE_NAME>:<VERSION_NUMBER>
 
-==Build==
+== Build ==
 
 Usual way:
 * get the previous (first) image
@@ -58,7 +58,7 @@ Alternative way:
 * open another terminal (outside docker) and get the container ID
 * execute <code> docker commit -c 'CMD ["<COMMAND>"]' <CONTAINER_ID> </code>
 
-==Structure==
+== Structure ==
 [Validate Dockerfile https://www.fromlatest.io]
 <br/>
 Dockerfile overview:
@@ -79,15 +79,17 @@ COPY --from=<PHASE_LABEL_1> <SOURCE_FOLDER> <TARGET_FOLDER>
 (CMD optional if base image initial command fits our needs )
 </pre>
 
-=Container=
+= Container =
 Overview:
 * get a shell <code> start -a busybox sh </code>
 * (create and) run a container <code> create </code>
 * start (an attached) container <code> start -a </code>
 * send a command to running container <code> exec  </code>
 * attach to a running container and send a command <code> exec -it </code>
+* copy a file: <code> docker cp <SOURCE> <CONTAINER>:<TARGET>  </code>, eg <code> docker cp ./dvdrental.tar PostgreSQL:/tmp  </code>
 
-==Overview==
+
+== Overview ==
 List:
 * create a container <code> docker create <IMAGE_NAME> </code>
 * create an container from an image, and start the container <code> docker run <IMAGE_NAME> </code>
@@ -108,7 +110,7 @@ List:
 ** active <code> docker ps </code>
 ** all <code> docker ps --all</code>
 
-==Run parameter==
+== Run parameter ==
 Overview:
 * map network  (v stands for port) <code> docker run -p <LOCAL_MACHINE_PORT>/<CONTAINER_PORT> </code>
 * map filesystem (v stands for volume) <code> docker run -v <LOCAL_FOLDER>:<CONTAINER_FOLDER> </code>
