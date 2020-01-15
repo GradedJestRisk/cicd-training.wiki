@@ -1,7 +1,6 @@
 = General =
 Overview:
 * install CLI ? with <code> gem install travis </code>
-* [ https://devhints.io/travis Cheatsheet ]
 
 = Environment variables =
 Used for secrets:
@@ -9,6 +8,7 @@ Used for secrets:
 * [http://www.tldp.org/LDP/abs/html/special-chars.html escape all special characters with backslash]
 
 = Travis file  (.travis.yml) =
+[ https://devhints.io/travis Cheatsheet ]
 
 Always check .travis.yml file: if invalid, no build will be triggered..
 * locally: <code> travis lint .travis.yml </code>, you should get <code> Hooray, .travis.yml looks valid :) </code>
