@@ -62,3 +62,6 @@ deploy:
         secret_access_key:
                 secure: $AWS_SECRET_KEY
 </pre>
+
+= Be notified when pipeline fail =
+This is done by default on email, can we also use Travis CLI for this or run Travis locally
