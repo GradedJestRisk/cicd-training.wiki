@@ -1,6 +1,9 @@
 = General =
-Overview:
-* install CLI ? with <code> gem install travis </code>
+
+= CLI =
+Install
+* install ruby  <code>sudo apt-get install ruby-dev </code>
+* then [https://github.com/travis-ci/travis.rb#installation follow here]
 
 = Environment variables =
 Used for secrets:
