@@ -4,6 +4,10 @@
 Install
 * install ruby  <code>sudo apt-get install ruby-dev </code>
 * then [https://github.com/travis-ci/travis.rb#installation follow here]
+* login: <code> travis login </login>
+* get history: <code> travis history -d</login>
+* get last build: <code> travis status </login>
+
 
 = Environment variables =
 Used for secrets:
