@@ -1,3 +1,15 @@
+= Overview =
+
+== All-included (CI, CD) ==
+
+== Hosting ==
+List:
+* create app
+* connect to github repositoru using plugin
+* first deploy (dry-run): deploy manually from feature branch
+* activate automatic deploy (activate Wait for CI to pass before deploy)
+
+
 = CLI =
 Steps:
 * sudo snap install --classic heroku
