@@ -14,6 +14,12 @@ Overview:
 * check <code> docker run hello-world </code>
 
 == Linux ==
+3 ways:
+* snap,but you won't get last version
+* apt package
+** ubuntu repo, but you won't get last version
+** [https://docs.docker.com/install/linux/docker-ce/ubuntu/ docker repo]
+
 Overview:
 * create group and add current user to id (if not done, would prevent you to build with Maven/Gradle)
 ** sudo addgroup --system docker
