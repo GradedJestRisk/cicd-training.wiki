@@ -1,3 +1,6 @@
+=  Install =
+[https://docs.docker.com/compose/install/ Linux]
+
 = General =
 
 Overview:
@@ -30,7 +33,7 @@ VERSION: '<COMPOSE_VERSION_NUMBER>'
    command: ["<COMMAND", "<PARAMETER_1>", "<PARAMETER_2>"]  
 </pre>
 
-= Restart policy=
+= Restart policy =
 <code> restart: </code>
 * "no"
 * on-failure
