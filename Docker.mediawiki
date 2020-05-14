@@ -86,7 +86,8 @@ COPY --from=<PHASE_LABEL_1> <SOURCE_FOLDER> <TARGET_FOLDER>
 </pre>
 
 = Container =
-Overview:
+== Overview ==
+List
 * get a shell <code> start -a busybox sh </code>
 * (create and) run a container <code> create </code>
 * start (an attached) container <code> start -a </code>
@@ -94,8 +95,6 @@ Overview:
 * attach to a running container and send a command <code> exec -it </code>
 * copy a file: <code> docker cp <SOURCE> <CONTAINER>:<TARGET>  </code>, eg <code> docker cp ./dvdrental.tar PostgreSQL:/tmp  </code>
 
-
-== Overview ==
 List:
 * create a container <code> docker create <IMAGE_NAME> </code>
 * create an container from an image, and start the container <code> docker run <IMAGE_NAME> </code>
@@ -268,3 +267,6 @@ touch /data/README.md
 docker volume inspect test_volume
 sudo ls <MOUNTPOINT>
 </pre>
+
+= Misc =
+Add make: <code>apt install build-essential -y --no-install-recommends </code>
