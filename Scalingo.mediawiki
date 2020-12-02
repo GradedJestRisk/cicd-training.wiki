@@ -1,0 +1,14 @@
+= Buildpack =
+
+Priority:
+- <code>BUILDPACK_URL</code> environment variable
+- <code>.buildpacks</code> file
+- autodctection
+
+Sample:
+- https://github.com/1024pix/pix/blob/dev/.buildpacks
+- <code>BUILDPACK_URL=https://github.com/1024pix/subdir-buildpack</code>
+
+== NodeJS ==
+Node version used comes from  <code>package.json</code>, <code>engine</code> section
+https://github.com/Scalingo/nodejs-buildpack#specify-a-node-version
