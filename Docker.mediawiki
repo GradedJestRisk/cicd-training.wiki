@@ -114,6 +114,7 @@ List:
 * list containers 
 ** active <code> docker ps </code>
 ** all <code> docker ps --all</code>
+** format output (here port only): <code>docker ps --format '{{.Ports}}'</code>
 
 == Run parameter ==
 Overview:
