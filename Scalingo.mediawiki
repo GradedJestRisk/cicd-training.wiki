@@ -1,3 +1,33 @@
+= Hello, Scalingo =
+
+Create Github repository
+
+Create HAPI [https://github.com/GradedJestRisk/js-training/wiki/hapi#Hello_API hello world]
+
+Read port from environment variables
+
+Add <code>Procfile</code>
+<pre>
+web: exec node server.js
+</pre>
+
+Add <code>.buildpacks</code>
+<pre>
+https://github.com/Scalingo/nodejs-buildpack
+</pre>
+
+
+Create application in Scalingo
+
+Link to GitHub repository
+
+Deploy
+
+Call server
+<code>curl APPLICATION_NAME.osc-fr1.scalingo.io/</code>
+
+Check logs
+
 = Buildpack =
 
 Priority:
