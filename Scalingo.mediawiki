@@ -24,9 +24,19 @@ Link to GitHub repository
 Deploy
 
 Call server
-<code>curl APPLICATION_NAME.osc-fr1.scalingo.io/</code>
+<code>curl https://APPLICATION_NAME.osc-fr1.scalingo.io/</code>
 
 Check logs
+
+Enable auto-deploy
+
+Add version on route
+
+Start a watcher
+<code> watch -n 0.1 curl https://APPLICATION_NAME.osc-fr1.scalingo.io/ </code>
+
+Push and chech you get no error while version is deployed
+
 
 = Buildpack =
 
