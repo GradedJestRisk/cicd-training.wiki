@@ -1,0 +1,3 @@
+Monorepo
+- [https://aarongorka.com/blog/gitlab-monorepo-pipelines/ using DAG]
+- [https://darekkay.com/blog/gitlab-ci-monorepo-config/ single-step]
