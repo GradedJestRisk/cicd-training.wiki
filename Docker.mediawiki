@@ -271,3 +271,5 @@ sudo ls <MOUNTPOINT>
 
 = Misc =
 Add make: <code>apt install build-essential -y --no-install-recommends </code>
+Limit memory usage  <code>
+docker run -m 1G --rm -ti node:12.14.1-alpine node -e 'console.log(require("v8").getHeapStatistics().heap_size_limit/1e6);'  </code>
