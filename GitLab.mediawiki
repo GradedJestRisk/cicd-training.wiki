@@ -1,5 +1,0 @@
-[https://docs.gitlab.com/ee/ci/caching/#how-archiving-and-extracting-works Cache introduction]
-
-Monorepo
-* [https://aarongorka.com/blog/gitlab-monorepo-pipelines/ using DAG]
-* [https://darekkay.com/blog/gitlab-ci-monorepo-config/ single-step]
