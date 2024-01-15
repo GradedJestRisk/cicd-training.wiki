@@ -96,6 +96,27 @@ CMD ["<COMMAND>"]
 COPY --from=<PHASE_LABEL_1> <SOURCE_FOLDER> <TARGET_FOLDER>
 (CMD optional if base image initial command fits our needs )
 ```
+
+### Inspect
+
+Connect in shell
+```shell
+docker run --interactive --tty --entrypoint /bin/sh $IMAGE
+```
+
+Get sha1 from git source 
+```shell
+docker inspect $IMAGE
+```
+
+``` json
+[
+    {
+    "Id": "sha1",
+    "RepoTags": [ sha2 ],
+```
+
+
 # Container
 
 ## Overview

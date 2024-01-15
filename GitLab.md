@@ -1,5 +1,9 @@
+# Gitlab
+
+## CI
 [https://docs.gitlab.com/ee/ci/caching/#how-archiving-and-extracting-works Cache introduction]
 
+## Workflow
 Monorepo
 * [https://aarongorka.com/blog/gitlab-monorepo-pipelines/ using DAG]
 * [https://darekkay.com/blog/gitlab-ci-monorepo-config/ single-step]
@@ -41,6 +45,25 @@ Get group id
 - GUI: Actions / Copy group ID
 
 ### Clone all repositories in group
+From SO https://stackoverflow.com/questions/29099456/how-to-clone-all-projects-of-a-group-at-once-in-gitlab
+
+#### adroste/gitlab-clone-group
+https://github.com/adroste/gitlab-clone-group
+
+Clone on the current directory:
+- including subgroups
+- preserving structure
+```shell
+cd /tmp
+mkdir test
+curl https://raw.githubusercontent.com/adroste/gitlab-clone-group/main/gitlab-clone-group.py --output gitlab-clone-group.py
+chmod +x gitlab-clone-group.py
+export GITLAB_PAT=<TOKEN>
+export GITLAB_GROUP_ID=<GROUP_ID>
+./gitlab-clone-group.py --token $GITLAB_PAT $GITLAB_GROUP_ID .
+```
+
+####
 
 https://docs.gitlab.com/ee/api/groups.html
 
@@ -58,6 +81,20 @@ curl --silent --header "PRIVATE-TOKEN: $GITLAB_PAT" https://gitlab.com/api/v4/gr
 
 Actually clone 
 ```shell
-for repo in $(curl -s --header "PRIVATE-TOKEN: $GITLAB_PAT" https://gitlab.com/api/v4/groups/$GROUP_ID | jq -r ".projects[].ssh_url_to_repo"); do git clone $repo; done;
-```
+for repo in $(curl -s --header "PRIVATE-TOKEN: $GITLAB_PAT" https://gitlab.com/api/v4/groups/$GROUP_ID | jq -r ".projects[].ssh_url_to_repo";  do git clone $repo; 
+done;
 
+
+https://github.com/adroste/gitlab-clone-group
+
+```
+## Gitlabber
+To clone whole group trees
+
+No longer maintained (2021)
+https://github.com/ezbz/gitlabber
+
+Clone repo (dry-run)
+```shell
+gitlabber --token <TOKEN> --method ssh --archived exclude --url https://gitlab.com/<GROUP-ID> --print 
+```

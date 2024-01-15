@@ -1,3 +1,12 @@
+# Github
+
+Download file from repository with curl
+```shell
+curl https://raw.githubusercontent.com/<REPO>/<BRANCH>/<PATH> --output <LOCAL_FILE_NAME>
+curl https://raw.githubusercontent.com/adroste/gitlab-clone-group/main/gitlab-clone-group.py --output gitlab-clone-group.py
+```
+## CLI
+
 ## Action
 
 ### Custom
