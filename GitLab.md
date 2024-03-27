@@ -1,5 +1,21 @@
 # Gitlab
 
+## API
+
+### Get file
+
+Get blob_id
+https://docs.gitlab.com/ee/api/repository_files.html
+```shell
+curl --silent --header "PRIVATE-TOKEN: <PAT>" "https://gitlab.com/api/v4/projects/<PROJECT-ID>/repository/files/README.md?ref=<BRANCH>" | jq -r .blob_id
+```
+
+Get content
+https://docs.gitlab.com/ee/api/repositories.html#get-a-blob-from-repository
+```shell
+curl --header "PRIVATE-TOKEN: <PAT>" "https://gitlab.com/api/v4/projects/<PROJECT-ID>/repository/blobs/<BLOB_ID>/raw"
+```
+
 ## CI
 [https://docs.gitlab.com/ee/ci/caching/#how-archiving-and-extracting-works Cache introduction]
 
@@ -69,8 +85,8 @@ https://docs.gitlab.com/ee/api/groups.html
 
 List repositories that will be cloned
 ```shell
-curl --silent --header "PRIVATE-TOKEN: $GITLAB_PAT" https://gitlab.com/api/v4/groups/$GROUP_ID \
- | jq -r ".projects[].ssh_url_to_repo"
+curl --silent --header "PRIVATE-TOKEN: glpat-yy6PcUq65EkJMEPHiT-y" https://gitlab.com/api/v4/groups/7618168/projects\?include_subgroups\=true\&archived\=false\&per_page\=1000\&page=3  \
+ jq -r ".[].ssh_url_to_repo"
 ```
 
 With subgroups (does not work)
@@ -83,11 +99,8 @@ Actually clone
 ```shell
 for repo in $(curl -s --header "PRIVATE-TOKEN: $GITLAB_PAT" https://gitlab.com/api/v4/groups/$GROUP_ID | jq -r ".projects[].ssh_url_to_repo";  do git clone $repo; 
 done;
-
-
-https://github.com/adroste/gitlab-clone-group
-
 ```
+
 ## Gitlabber
 To clone whole group trees
 

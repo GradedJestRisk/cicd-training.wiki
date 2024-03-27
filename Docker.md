@@ -49,6 +49,8 @@ Overview:
 
 # Image
 
+## Overview
+
 Iterative process:
 
 -   get from registry `docker pull <IMAGE_NAME>`
@@ -58,18 +60,34 @@ Iterative process:
     `docker build -t <IMAGE_TAG> <BUILD_CONTEXT>`,
     `<IMAGE_TAG>` being `<DOCKER_ID>/<IMAGE_NAME>:<VERSION_NUMBER>`
 
+## Connect to shell in image (to inspect content)
+
+```shell
+docker run --tty --interactive $IMAGE /bin/bash  
+```
+
+## Pull
+
+Docker use digest to download image if content has changed, even if the tag is the same, eg `latest`
+
+```shell
+IMAGE=<NAME:TAG>; docker pull $IMAGE
+```
+
 ## Build
 
-Usual way:
+Clean way
+- create Dockerfile
+- then `docker build --build-arg SOME_ENV_VAR  --tag <NAME>:<TAG> .`
 
+
+Dirty way:
 -   get the previous (first) image
 -   create a container
--   execute some command (mind the sequence to reduce unnecessary
-    uncached rebuild)
+-   execute some command (mind the sequence to reduce unnecessary uncached rebuild)
 -   snapshot the container into an (intermediate) image
 
-Alternative way:
-
+Another dirty way:
 -   start a container, with shell attached
 -   execute some command in shell
 -   open another terminal (outside docker) and get the container ID
@@ -97,12 +115,84 @@ COPY --from=<PHASE_LABEL_1> <SOURCE_FOLDER> <TARGET_FOLDER>
 (CMD optional if base image initial command fits our needs )
 ```
 
-### Inspect
+## Multi-stage
 
-Connect in shell
-```shell
-docker run --interactive --tty --entrypoint /bin/sh $IMAGE
+https://medium.com/@tonistiigi/advanced-multi-stage-build-patterns-6f741b852fae
+
+## Pass variable
+
+https://www.baeldung.com/ops/docker-copy-variables-stages
+
+### Build phase : ARG - build argument
+
+https://docs.docker.com/build/guide/build-args/
+
+#### Without supplying value in image
+
+Define the name
+```dockerfile
+ARG FOO
+FROM debian:buster-slim
 ```
+
+Pass the value
+```shell
+docker build --build-arg="FOO=bar"  --tag <NAME>:<TAG> .
+```
+
+#### Without supplying value in image
+
+Pass the name and value ? 
+```shell
+FOO=bar; docker build --build-arg $FOO  --tag <NAME>:<TAG> .
+```
+
+#### In multi-stage
+
+Create `Dockerfile`
+```dockerfile
+FROM alpine AS first-stage
+ARG FOO
+RUN echo FOO value is $FOO
+
+FROM alpine AS second-stage
+ARG FOO
+RUN echo FOO value is $FOO
+```
+
+Build
+```shell
+docker build --build-arg FOO=bar --tag multi-stage-arg:latest .
+```
+
+### Build and run phase : ENV - Environment variable
+
+They are NOT passed in parameter in build stage.
+They can be static.
+
+Environment variable is available in all stages referring the one who defined it using `ENV`.
+
+They follow the usual shell interpolation rules.
+```dockerfile
+FROM alpine:latest AS first-stage
+ENV FOO="bar"
+
+FROM first-stage AS second-stage
+RUN echo ${FOO}
+```
+
+Or they can be dynamic: you can set them when running container:
+- by CLI, using `--env` parameter
+- reading a file, using `--env-file` parameter
+
+```shell
+docker run --env FOO=bar <IMAGE>
+docker run --env-file .env.local <IMAGE>
+```
+
+But mind that [docker compose](./Docker-compose.md#environment-variable) may override these.
+
+## Inspect
 
 Get sha1 from git source 
 ```shell
@@ -116,18 +206,49 @@ docker inspect $IMAGE
     "RepoTags": [ sha2 ],
 ```
 
+## Debug
+
+Build, keeping intermediate images, with legacy builder
+https://github.com/docker/buildx/issues/1104
+
+```shell
+DOCKER_BUILDKIT=0 docker build --tag multi-stage-env:latest --rm=false .
+```
+
+You'll get intermediate image hashes
+```shell
+Sending build context to Docker daemon  2.048kB
+Step 1/4 : FROM alpine:latest as base
+ ---> 05455a08881e
+Step 2/4 : ENV FOO="bar"
+ ---> Running in 1c2373a1783e
+ ---> 16afb7b2fd83
+Step 3/4 : FROM base
+ ---> 16afb7b2fd83
+Step 4/4 : RUN echo ${FOO}
+ ---> Running in 29af56a6189a
+bar
+ ---> b1cee72a8376
+Successfully built b1cee72a8376
+Successfully tagged multi-stage-env:latest
+
+```
+
+Then run a container at the step it failed
+```shell
+docker run --tty --interactive 16afb7b2fd83 /bin/sh
+echo $FOO
+```
 
 # Container
 
 ## Overview
 
 List
-
+-   rename: `docker rename $FROM $TO`
 -   get a shell `start -a busybox sh`
 -   (create and) run a container `create`
 -   start (an attached) container `start -a`
--   send a command to running container `exec`
--   attach to a running container and send a command `exec -it`
 -   copy a file: `<code>` docker cp
 
 List:
@@ -158,6 +279,32 @@ List:
     -   all `docker ps --all`
     -   format output (here port only):
         `docker ps --format '{{.Ports}}'`
+    
+## Peek into it
+
+### Running container
+https://www.digitalocean.com/community/tutorials/how-to-use-docker-exec-to-run-commands-in-a-docker-container
+
+Send a command to running container 
+```shell
+docker exec exec --workdir /tmp $CONTAINER_ID pwd 
+```
+
+Attach to a running container and send a command 
+```shell
+docker exec --interactive --tty $CONTAINER_ID
+```
+
+### Image
+Connect in shell to a new container of some image
+```shell
+docker run --interactive --tty --entrypoint /bin/sh $IMAGE
+```
+...as root 
+```shell
+--user 0
+```
+
 
 ## Run parameter
 
