@@ -17,7 +17,75 @@ curl --header "PRIVATE-TOKEN: <PAT>" "https://gitlab.com/api/v4/projects/<PROJEC
 ```
 
 ## CI
+
+### Variables
+
+https://docs.gitlab.com/ee/ci/variables/predefined_variables.html
+
+```shell
+CI_DEFAULT_BRANCH # The name of the project’s default branch. 
+```
+
+### File
+
+Create `.gitlab-ci.yml` in your repository root
+
 [https://docs.gitlab.com/ee/ci/caching/#how-archiving-and-extracting-works Cache introduction]
+
+### Template
+
+In same file
+```yaml
+.$TEMPLATE_NAME:
+  image: $IMAGE_NAME
+
+$JOB :
+  extends:
+    - .$TEMPLATE_NAME
+  script:
+    - echo "Hello, world !"
+```
+
+From another Gitlab project
+```yaml
+include:
+  - project: $PROJECT
+    ref: $SHA
+    file: '$FILE.yml'
+```
+
+### Service
+
+service = anything that can be exposed through network.
+
+Services are started and health-check by Gitlab in the before script.
+
+#### Access a service
+
+> Services inherit the same DNS servers, search domains, and additional hosts as the CI container itself.
+
+To do so, they use a linking system on docker, which is a legacy version (`--link` flag) which should be replaced by se user-defined networks [doc here](https://docs.docker.com/network/links/)
+
+You can access services using a hostname, generated from its image name.
+
+For unslashed images, the host name is the image name: `redis:6-alpine` will be available on `redis`
+https://docs.gitlab.com/ee/ci/services/#accessing-the-services
+
+
+#### database
+
+#### redis
+
+## Restart job if it fails
+
+There is no retry by default.
+Use `retry` and specify 1 or 2.
+
+https://docs.gitlab.com/ee/ci/yaml/#retry
+
+### Slack notification
+
+Use application "Slack" and notify on a Slack webhook 
 
 ## Workflow
 Monorepo
@@ -45,12 +113,51 @@ Clone all repositories of a group
 glab repo clone --group <group> --paginate --preserve-namespace --archived=false
 ```
 
-## List my merge request  
-https://gitlab.com/gitlab-org/cli/-/tree/main/docs/source/mr
-
+### Merge request
 ```shell
 glab mr list
 ```
+
+## UI
+
+### Diff between tags
+
+https://gitlab.com/erpc-group/transverse/ptm/apps/ptm-visualisation/-/compare/RC-551...RC-559
+
+### List my merge request  
+https://gitlab.com/gitlab-org/cli/-/tree/main/docs/source/mr
+
+### Display reports
+
+#### Dependency-check
+https://github.com/jeremylong/DependencyCheck/pull/5920
+https://gitlab.com/gitlab-ci-utils/docker-dependency-check#gitlab-ci-usage
+```yml
+owasp_dependency_check:
+  image:
+    name: registry.gitlab.com/gitlab-ci-utils/docker-dependency-check:latest
+  artifacts:
+    when: always
+    paths:
+      - "./dependency-check-report.html"
+      - "./dependency-check-report.json"
+```
+
+#### Junit
+https://docs.gitlab.com/ee/ci/testing/unit_test_report_examples.html#gradle
+
+```yml
+java:
+  stage: test
+  script:
+    - gradle test
+  artifacts:
+    when: always
+    reports:
+      junit: build/test-results/test/**/TEST-*.xml
+```
+
+
 
 ## Scripts 
 

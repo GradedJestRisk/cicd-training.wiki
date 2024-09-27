@@ -21,8 +21,9 @@ Overview:
 [Lint](http://yaml-online-parser.appspot.com) 
 
 ```
-VERSION: '<COMPOSE_VERSION_NUMBER>'
 <SERVICE_NAME>
+   container_name : <CONTAINER_NAME> (optionnal)
+   hostname: <HOST_NAME> (optional)
    build:
       context:    <BUILD_CONTEXT>
       dockerfile: <DOCKER_FILE>
@@ -151,18 +152,68 @@ If no name is given, the name will be `<FOLDER>_<IMAGE>`.
 You can change the prefix (folder) by passing your own.
 To do so, pass `--project-name <PROJECT_NAME>` parameter.
 
-You can override this name by supplying a `container_name` element.
+You can override this name by supplying a `container_name` element, but beware [it cannot be scaled](https://docs.docker.com/reference/compose-file/services/#container_name).
 
-You can also give a custom host name, so you can avoid using `localhost` to refer to it in network and enforce 12-factor app rules.
+You can also give a custom host name in `hostname` [property](https://docs.docker.com/reference/compose-file/services/#hostname), so you can avoid using `localhost` to refer to it. This will enforce 12-factor app rules.
+> Make the tool gap small (in Dev/Prod parity)
+[](https://12factor.net/dev-prod-parity)
 
-## Restart policy
-restart: 
-* "no"
-* on-failure
-* unless-stopped
-* always
+
+This will NOT resolve name from your OS, only from containers. To do it from your OS, you can use `/etc/hosts`
+```text
+127.0.01 $HOST_NAME
+```
+
+## Dependencies
+
+You can express dependencies: container A needs container B to start successfully.
+
+Short form : service-a will start as soon as service b is started
+```yaml
+  service-a :
+    depends_on:
+      - service-b
+```
+
+Long form : service-a will start as soon as s
+- service b has started and exist successfully
+- service c has started and healthcheck has completed successfully
+
+```yaml
+  service-a:
+    depends_on:
+      service-b:
+        condition: service_completed_successfully
+      service-c:
+        condition: service_healthy
+```
+
+[example](../../cicd-training/docker/dependencies)
+
+
+## Templating (`extends`)
+
+
+Reuse a service definition from another file
+```dockerfile
+<SERVICE_NAME>
+    extends:
+      file: <COMPOSE_FILE_PATH>
+      service: <SERVICE_NAME>
+```
+
+While you can override some attributes, if something is not allowed you'll get a nice Go compilation error
+[DOC](https://docs.docker.com/compose/compose-file/05-services/#extends)
 
 ## Pull
+
+```shell
+docker compose pull
+```
+
+[Doc](https://docs.docker.com/reference/cli/docker/compose/pull/)
+
+In `docker-compose.yml`
 
 Policy:
 - always
@@ -170,21 +221,38 @@ Policy:
 - never
 https://github.com/compose-spec/compose-spec/blob/master/spec.md#pull_policy
 
+!! The spec exists but does not seem to be implemented
+https://stackoverflow.com/questions/37685581/how-to-get-docker-compose-to-use-the-latest-image-from-repository
+
 ## Start (up)
+
+```shell
+docker compose up --detach <OPTIONAL_SERVICES_NAME_LIST>
+```
 
 [Doc](https://docs.docker.com/engine/reference/commandline/compose_up/)
 
-Pull (if needed), build, start
+Pull (if needed - and this probably not work), build, start
 ```shell
 docker compose up --pull missing --build <SERVICE>
 ```
 
-Stateless: if an anonymous container is used, you can drop it using
-`--renew-anon-volumes`
+Stateless: if an anonymous container is used, you can drop it using `--renew-anon-volumes`
+
+Anonymous volumes are :
+- reused if the service is stopped using `docker compose stop <SERVICE>`;
+- discarded if the service is stopped using `docker compose down`. 
+
+See https://github.com/docker/compose/issues/7444
+
+Containers lifecycle is influence by compose file.
+If it has changed, new containers will be created unless you provide `--no-recreate`
+If it has not changed, but you want fresh containers, use `--force-recreate`
 
 ### Healthcheck
 
-Define healthcheck command: it will be run in the container
+
+Define healthcheck command: it will be run ***in the container***
 - postgresql : `PGPASSWORD=<PASSWORD> psql -U <USER_NAME> -d <DATABASE_NAME>`
 - http (if wget is available) : `sh -c "wget -q -O- http://localhost:8080/health"`
 - keycloak : ``
@@ -196,11 +264,14 @@ docker exec --tty --interactive <CONTAINER_NAME> bash
 echo $?
 ````
 
+Check how much time it take usually and enter it as `start_period`
+
 In `docker-compose.yml`
 - add `healthcheck` property to the service you want to wait for
 ```compose
     healthcheck:
       test: "PGPASSWORD=permissions psql -U permissions -d permissions_db"
+      start_period: 1min
       interval: 10s
       timeout: 10s
       retries: 5
@@ -235,7 +306,7 @@ If your service does not respond, you'll get an timeout error
 dependency failed to start: container <CONTAINER_NAME> is unhealthy
 ```
 
-If the logs show that it has started succesfully, you can debug healthcheck
+If the logs show that it has started successfully, you can debug healthcheck
 ```shell
 docker inspect --format "{{json .State.Health }}" <CONTAINER_NAME> | jq
 ```
@@ -257,6 +328,26 @@ You'll get
   ]
 }
 ```
+
+## Restart if errors
+
+```yaml
+
+    deploy:
+      restart_policy:
+        condition: on-failure
+        delay: 30s
+        max_attempts: 10
+        window: 5s
+```
+
+condition:
+* "no"
+* on-failure
+* unless-stopped
+* always
+
+[Doc](https://docs.docker.com/compose/compose-file/deploy/)
 
 ## Stop 
 

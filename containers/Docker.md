@@ -2,7 +2,7 @@
 
 Architecture:
 -   Docker Command Line Interface (CLI) / Client
--   Docker machine / server / daemon[Cloud.mediawiki](Cloud.mediawiki)
+-   Docker machine / server / daemon[Cloud.mediawiki](../Cloud.mediawiki)
 -   Docker registry (eg: DockerHub)
 -   Docker image
 -   Docker container
@@ -64,6 +64,7 @@ Iterative process:
 
 ```shell
 docker run --tty --interactive $IMAGE /bin/bash  
+docker run --tty --interactive --entrypoint=/bin/bash $IMAGE
 ```
 
 ## Pull
@@ -79,7 +80,6 @@ IMAGE=<NAME:TAG>; docker pull $IMAGE
 Clean way
 - create Dockerfile
 - then `docker build --build-arg SOME_ENV_VAR  --tag <NAME>:<TAG> .`
-
 
 Dirty way:
 -   get the previous (first) image
@@ -127,7 +127,7 @@ https://www.baeldung.com/ops/docker-copy-variables-stages
 
 https://docs.docker.com/build/guide/build-args/
 
-#### Without supplying value in image
+#### Supplying value in argument
 
 Define the name
 ```dockerfile
@@ -140,7 +140,7 @@ Pass the value
 docker build --build-arg="FOO=bar"  --tag <NAME>:<TAG> .
 ```
 
-#### Without supplying value in image
+#### Supplying a reference
 
 Pass the name and value ? 
 ```shell
@@ -190,7 +190,7 @@ docker run --env FOO=bar <IMAGE>
 docker run --env-file .env.local <IMAGE>
 ```
 
-But mind that [docker compose](./Docker-compose.md#environment-variable) may override these.
+But mind that [docker compose](Docker-compose.md#environment-variable) may override these.
 
 ## Inspect
 
@@ -240,6 +240,22 @@ docker run --tty --interactive 16afb7b2fd83 /bin/sh
 echo $FOO
 ```
 
+## Base image
+
+Linux : 
+- alpine
+- [alpaquita](https://bell-sw.com/alpaquita-linux/)
+- debian
+
+
+Java
+- Liberica : https://github.com/bell-sw/Liberica/blob/master/docker/repos/liberica-openjdk-alpine-musl/README.md
+
+Liberica use busybox : https://busybox.net/downloads/BusyBox.html
+```shell
+docker run --tty --interactive bellsoft/liberica-openjre-alpine:21 /bin/sh
+```
+
 # Container
 
 ## Overview
@@ -280,6 +296,12 @@ List:
     -   format output (here port only):
         `docker ps --format '{{.Ports}}'`
     
+## Attach volumes
+
+```shell
+docker run --volume $OS_PATH:$CONTAINER_PATH $IMAGE
+```
+
 ## Peek into it
 
 ### Running container
@@ -295,7 +317,19 @@ Attach to a running container and send a command
 docker exec --interactive --tty $CONTAINER_ID
 ```
 
+### Stopped container
+
+In case you apply some configuration to your image and it crashed, running the image will not give you the same context.
+
+Create an image from stopped container and run it
+```shell
+docker commit $CONTAINER_NAME test
+docker run --interactive --tty --entrypoint=/bin/sh test
+```
+https://scriptcrunch.com/run-commands-stopped-container/
+
 ### Image
+
 Connect in shell to a new container of some image
 ```shell
 docker run --interactive --tty --entrypoint /bin/sh $IMAGE
@@ -433,6 +467,32 @@ touch /data/README.md
 docker volume inspect test_volume
 sudo ls <MOUNTPOINT>
 ```
+
+# Running docker in container
+
+Docker in docker (DinD)
+
+https://shisho.dev/blog/posts/docker-in-docker/
+
+Be aware of:
+- security concerns
+- resource overhead
+
+## Docker in docker (DinD)
+
+```shell
+docker run --privileged --name dind -d docker:dind
+docker exec -it dind sh
+docker info
+docker run -it --rm alpine
+```
+
+## Docker outside Docker (DooD)
+
+```shell
+docker run -ti --rm -v /var/run/docker.sock:/var/run/docker.sock docker /bin/sh
+```
+
 
 # Misc
 
