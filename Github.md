@@ -9,12 +9,13 @@ Generate SSH key
 ssh-keygen -t rsa -b 4096 -C $COMMENT -f $KEY_FILE_PREFIX
 ```
 
-I suggest to create one key :
+I suggest, to revoke on a fine-grain basis, to create one key :
 - per Github account;
 - per laptop.
 
-as $COMMENT: `$GITHUB_USER_IDENTIFIER@LAPTOP_DESCRIPTION` 
-as $KEY_FILE_PREFIX `id_rsa-$COMMENT` 
+I suggest
+- as $COMMENT: `$GITHUB_USER_IDENTIFIER@$LAPTOP_DESCRIPTION` 
+- as $KEY_FILE_PREFIX `id_rsa-$COMMENT` 
 
 It will generate:
 - public key as $KEY_FILE_PREFIX.pub
