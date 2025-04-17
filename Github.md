@@ -1,5 +1,52 @@
 # Github
 
+## Clone a repository
+
+### ssh
+
+Generate SSH key
+```
+ssh-keygen -t rsa -b 4096 -C $COMMENT -f $KEY_FILE_PREFIX
+```
+
+I suggest to create one key :
+- per Github account;
+- per laptop.
+
+as $COMMENT: `$GITHUB_USER_IDENTIFIER@LAPTOP_DESCRIPTION` 
+as $KEY_FILE_PREFIX `id_rsa-$COMMENT` 
+
+It will generate:
+- public key as $KEY_FILE_PREFIX.pub
+- private key as $KEY_FILE_PREFIX (no extension)
+
+Add **public** key to Github (UI)
+
+Add **private** key to agent
+```
+ssh-add $KEY_FILE_PREFIX
+git clone git@github.com:$USER_IDENTIFIER/$REPOSITORY_NAME.git
+```
+
+### https
+Some organizations doesn't allow SSH, so you should use `https`.
+
+To clone a public repository using `https`
+```shell
+git clone https://github.com/$USER_IDENTIFIER/$REPOSITORY_NAME.git
+```
+
+To clone a private repository using `https`
+- create a PAT with repositoring cloning scope
+- supply PAT in `clone`
+
+```shell
+git clone https://$USER_IDENTIFIER:$PAT@github.com/$USER_IDENTIFIER/$REPOSITORY_NAME.git
+```
+
+## Donwload file
+
+### curl
 Download file from repository with curl
 ```shell
 curl https://raw.githubusercontent.com/<REPO>/<BRANCH>/<PATH> --output <LOCAL_FILE_NAME>
