@@ -15,6 +15,13 @@ curl https://raw.githubusercontent.com/adroste/gitlab-clone-group/main/gitlab-cl
 
 ## Token
 
+### Generate to clone
+
+To clone a repository, a PAT should have scopes :
+- metadata
+- content
+
+### Overwrite
 Overwrite default permissions, to prevent merging with failing tests
 
 [Doc](https://docs.github.com/en/actions/security-guides/automatic-token-authentication#modifying-the-permissions-for-the-github_token)
