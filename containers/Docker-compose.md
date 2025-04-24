@@ -41,6 +41,8 @@ Overview:
 
 ### Interpolation
 
+See [here](https://github.com/GradedJestRisk/cicd-training/tree/master/docker/environment-variables) to get working example.
+
 Syntax :
 - `$VARIABLE`
 - `${VARIABLE}` 
@@ -83,7 +85,7 @@ The order of precedence (highest to lowest) is as follows:
 ```dotenv
 FOO=bar
 ```
-- Use of the env_file attribute in the Compose file
+- Use of the `env_file` attribute in the Compose file
 ```shell
 <SERVICE_NAME>
   env_file:
@@ -146,23 +148,17 @@ https://docs.docker.com/compose/environment-variables/set-environment-variables/
 
 You can always override these settings using CLI `--env-file` 
 
-## Naming
+## Container naming
 
-If no name is given, the name will be `<FOLDER>_<IMAGE>`.
-You can change the prefix (folder) by passing your own.
-To do so, pass `--project-name <PROJECT_NAME>` parameter.
+If no name is given, the name will be `$PROJECT_$SERVICE_1`.
+
+The project name comes from: 
+- `COMPOSE_NAME` environment variable;
+- `--project-name <PROJECT_NAME>` parameter;
+- folder name.
 
 You can override this name by supplying a `container_name` element, but beware [it cannot be scaled](https://docs.docker.com/reference/compose-file/services/#container_name).
 
-You can also give a custom host name in `hostname` [property](https://docs.docker.com/reference/compose-file/services/#hostname), so you can avoid using `localhost` to refer to it. This will enforce 12-factor app rules.
-> Make the tool gap small (in Dev/Prod parity)
-[](https://12factor.net/dev-prod-parity)
-
-
-This will NOT resolve name from your OS, only from containers. To do it from your OS, you can use `/etc/hosts`
-```text
-127.0.01 $HOST_NAME
-```
 
 ## Dependencies
 
@@ -237,6 +233,12 @@ Pull (if needed - and this probably not work), build, start
 docker compose up --pull missing --build <SERVICE>
 ```
 
+### Wait until all containers are healthy
+
+`--wait` option: wait for ALL services in file to be healthy before returning.
+You'll need an `healthcheck` entry for each service. 
+
+### Options
 Stateless: if an anonymous container is used, you can drop it using `--renew-anon-volumes`
 
 Anonymous volumes are :
@@ -380,3 +382,69 @@ Use `deploy/resources/limits` property
               memory: 128m
 ```
 
+## Network
+
+In brief:
+- Compose sets up a single (docker) network, each container join it. 
+- each container is discoverable on this network, by the swarm's members, using the service's name.
+- containers are NOT discoverable outside the swarm (by the host, running dockerd) - except if exposing ports using `ports` mapping.
+
+So you shouldn't use `container_name` or `hostname` property to pin down host name.
+
+Long version
+> By default Compose sets up a single network for your app. Each container for a service joins the default network and is both reachable by other containers on that network, and discoverable by the service's name.
+
+> Your app's network is given a name based on the "project name", which is based on the name of the directory it lives in. You can override the project name with either the --project-name flag or the COMPOSE_PROJECT_NAME environment variable.
+
+https://docs.docker.com/compose/how-tos/networking/
+
+You can also give a custom host name in `hostname` [property](https://docs.docker.com/reference/compose-file/services/#hostname), so you can avoid using `localhost` to refer to it.
+
+### Local (OS)
+This will enforce 12-factor app rules.
+> Make the tool gap small (in Dev/Prod parity)
+[](https://12factor.net/dev-prod-parity)
+
+
+This will NOT resolve name from your OS, only from containers. To do it from your OS, you can use `/etc/hosts`
+```text
+127.0.01 $HOST_NAME
+```
+
+
+
+## Survival guide
+
+Name services using kebab-case: `my-service`.
+
+Publish as few ports as possible in `ports`, prefer not exposing them on host unless mandatory, as this impose that all ports are unique. But always declare ports used by your application using `expose`.
+
+Use `.env` file to store common values.
+
+Do NOT use `container_name` or `hostname` property (display will be less readable in docker ps, but you will not be annoyed when using the same name between project, as docker will refuse to start a service with the same name, unless you remove the container first).
+
+Add healthchecks and use `--wait` on `up`.
+
+If you need to start an application not in swarm, use `hello-world` with dependencies.
+
+```yaml
+services:
+
+  dummy-service-to-get-all-working-properly:
+    image: hello-world
+    depends_on:
+     service-with-healthcheck:
+        condition: service_healthy
+     service-without-healthcheck:
+        condition: service_started
+```
+
+Then start.
+```shell
+docker compose up dummy-service-to-get-all-working-properly
+```
+
+You will soon need these options also.
+```shell
+--detach --remove-orphans --force-recreate
+```

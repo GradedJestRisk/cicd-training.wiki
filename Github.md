@@ -53,6 +53,30 @@ Download file from repository with curl
 curl https://raw.githubusercontent.com/<REPO>/<BRANCH>/<PATH> --output <LOCAL_FILE_NAME>
 curl https://raw.githubusercontent.com/adroste/gitlab-clone-group/main/gitlab-clone-group.py --output gitlab-clone-group.py
 ```
+
+## UI
+
+Add link to 
+- a file `$FILE`
+- in a path `$PATH`
+- from a commit `$COMMIT_SHA` 
+- to a line `$LINE`
+
+https://github.com/$OWNER/$REPOSITORY/blob/$COMMIT_SHA/$PATH/$FILE#L$LINE
+
+https://github.com/1024pix/pix-db-stats/blob/36c673e75f9013a495b4abd104847a8382cc4b3d/lib/infrastructure/database-stats-repository.js#L63
+
+### Search
+
+All markdown files owned by me
+````text
+owner:GradedJestRisk jq path:*.md
+````
+https://docs.github.com/en/search-github/github-code-search/understanding-github-code-search-syntax
+
+### Diff
+
+
 ## CLI
 
 ## Action

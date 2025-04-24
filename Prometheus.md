@@ -1,6 +1,17 @@
 # Prometheus
 
+## Concepts
 
+Job
+
+Instance
+
+https://prometheus.io/docs/concepts/jobs_instances/
+
+## Exporter
+
+### PostgreSQL
+https://github.com/prometheus-community/postgres_exporter
 
 ## Query
 

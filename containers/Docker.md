@@ -20,14 +20,14 @@ Overview:
 3 ways:
 - snap, but you won't get last version
 - apt package, but you won't get last version 
-- [docker repo](https://docs.docker.com/install/linux/docker-ce/ubuntu/)
+- [docker repo](https://docs.docker.com/install/linux/docker-ce/ubuntu/) < = preferred version
 
 Overview:
 
 -   create group and add current user to id (if not done, would prevent you to build with Maven/Gradle)
-    -   sudo addgroup \--system docker
-    -   sudo adduser \$USER docker
-    -   newgrp docker
+    -   `sudo addgroup \--system docker`
+    -   `sudo adduser \$USER docker`
+    -   `newgrp docker`
 -   logOut/logIN
 -   check `groups $USER` give you docker
 -   install with snap `sudo snap install docker`\
@@ -37,8 +37,101 @@ Problem after reboot:
 
 -   check docker status: `journalctl -u snap.docker.dockerd.service -b`
 -   you may get `Error starting daemon: pid file found, ensure docker is not running or delete /var/snap/docker/423/run/docker.pid`
--   remove file docker.pid
+-   remove file `docker.pid`
 -   restart : `sudo service snap.docker.dockerd start`
+
+
+### Using Docker apt repository
+
+#### Uninstall other versions
+
+Check the service is not running.
+```shell
+docker ps
+systemctl status docker
+```
+
+[Uninstall](https://docs.docker.com/engine/install/ubuntu/#prerequisites) all distributions Docker versions.
+
+Uninstall snap version.
+```shell
+sudo snap remove --purge docker
+```
+
+#### Add repository
+[Add](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository) docker aptitude repository
+
+#### Add packages
+
+"Docker Engine on Linux, also known as Docker CE (Community Edition)" comes in 5 packages :
+- docker-ce : engine, as a daemon (service)
+- docker-ce-cli : `docker` CLI
+- containerd.io 
+- docker-buildx-plugin 
+- docker-compose-plugin
+
+#### Hello, world
+
+Start a test container.
+```shell
+sudo docker run hello-world
+```
+
+If you get this message, everything woks, go to next section.
+```shell
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+```
+
+If you get this message.
+```shell
+docker: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?.
+```
+
+Check docker daemon's log.
+```shell
+systemctl status docker
+```
+
+If you get this message.
+```shell
+oct. 09 11:23:40 octo-topi-laptop systemd[1]: Failed to start Docker Application Container Engine.
+```
+
+Start daemon in debug mode.
+```shell
+sudo dockerd --debug
+```
+[network conflicts](https://stackoverflow.com/questions/40524602/error-creating-default-bridge-network-cannot-create-network-docker0-confli)
+
+
+When fixed in debug mode, start as service.
+```shell
+sudo systemctl start docker
+systemctl status docker
+```
+
+#### Launch daemon at startup
+
+```shell
+sudo systemctl enable docker.service
+sudo systemctl enable containerd.service
+```
+
+#### Run as non-root
+
+````shell
+sudo groupadd docker
+sudo usermod -aG docker $USER
+newgrp docker
+docker run hello-world
+````
+
+You should get
+```shell
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+```
 
 # Help
 
@@ -296,6 +389,24 @@ List:
     -   format output (here port only):
         `docker ps --format '{{.Ports}}'`
     
+
+## start
+
+```shell
+docker run $IMAGE_NAME --name $CONTAINER_NAME
+```
+
+Be aware of entry-point which should behave as `init` in Linux systems : 
+- does it forward signals ?
+- does it terminate on `SIGTERM` (no, by default for entry-points) ?
+- does it reap zombie children (process whose parents have died) ?
+
+https://engineeringblog.yelp.com/2016/01/dumb-init-an-init-for-docker.html
+
+You can use :
+- [dumb-init](https://github.com/Yelp/dumb-init) 
+- [tini](https://github.com/krallin/tini) using `--init` parameter
+
 ## Attach volumes
 
 ```shell
@@ -344,14 +455,14 @@ docker run --interactive --tty --entrypoint /bin/sh $IMAGE
 
 Overview:
 
--   map network (p stands for \--port)
-    `docker run -p <LOCAL_MACHINE_PORT>:<CONTAINER_PORT>`
--   map filesystem (v stands for volume)
-    `docker run -v <LOCAL_FOLDER>:<CONTAINER_FOLDER>`
+-   map network to the host
+    `docker run --publish <LOCAL_MACHINE_PORT>:<CONTAINER_PORT>`
+-   map filesystem 
+    `docker run --volume <LOCAL_FOLDER>:<CONTAINER_FOLDER>`
 -   do not map filesystem (exception)
-    `docker run -v <PRESERVE_CONTAINER_FOLDER>`
+    `docker run --volume <PRESERVE_CONTAINER_FOLDER>`
 -   map filesystem (full)
-    `docker run -v <LOCAL_FOLDER>:<CONTAINER_FOLDER> -v <PRESERVE_CONTAINER_FOLDER>`
+    `docker run --volume <LOCAL_FOLDER>:<CONTAINER_FOLDER> --volume <PRESERVE_CONTAINER_FOLDER>`
 
 ## Lost ?
 
@@ -370,6 +481,7 @@ Remove:
 -   stop all running containers `docker stop $(docker ps -q)`
 -   remove inactive containers `docker rm $(docker ps -aq)`
 -   all (but docker) `docker system prune`
+
 
 # CLI
 
@@ -397,7 +509,7 @@ Overview from [DockerDocs](https://docs.docker.com/storage/volumes/):
 ## Create
 Create : `docker volume create`
 
-Get local FS folder: `docker volume inspect <VOLUME_NAME>`
+Get local FS folder: `docker volume inspect <VOLUME_NAME>` : you cannot 
 
 List all volumes: `docker volumes ls`
 
@@ -494,11 +606,83 @@ docker run -ti --rm -v /var/run/docker.sock:/var/run/docker.sock docker /bin/sh
 ```
 
 
-# Misc
+# Limit resources
 
-Add make: `apt install build-essential -y --no-install-recommends` 
-Limit memory usage `docker run -m 1G --rm -ti node:12.14.1-alpine node -e 'console.log(require("v8").getHeapStatistics().heap_size_limit/1e6);'`
+## Get used resources
 
+To get CPU usage, Memory usage, Cumulated I/O (not speed)
+```shell
+docker stats
+```
+
+You'll get
+```shell
+CONTAINER ID   NAME         CPU %     MEM USAGE / LIMIT   MEM %     NET I/O          BLOCK I/O        PIDS
+4dca1dd58e59   postgresql   0.08%     169.7MiB / 512MiB   33.14%    9.13kB / 4.8kB   872MB / 5.62GB   6
+```
+
+You can get metrics from file using container id
+```shell
+cat /sys/fs/cgroup/system.slice/docker-$ID.scope/cpu.stat
+```
+https://docs.docker.com/engine/containers/runmetrics/#cpu-metrics-cpuacctstat
+
+[Glances](https://github.com/nicolargo/glances) displays:
+- IO speed: IOR/s IOW/s
+- network speed: Rx/s Tx/s
+
+## Memory usage and CPU
+
+Use `--memory` and `--cpu` parameters
+```shell
+docker run --rm       \
+  --memory 512m       \
+  ubuntu              \
+  /bin/bash -c "grep MemTotal /proc/meminfo"
+```
+
+```shell
+docker run            \
+  --rm                \ 
+  --memory 1G         \ 
+  --cpus 1            \ 
+  node:12.14.1-alpine \
+  node -e 'console.log(require("v8").getHeapStatistics().heap_size_limit/1e6);'
+```
+
+
+You can change the value on-the-fly
+```shell
+docker update --cpuset-cpus "7" postgresql
+```
+
+https://docs.docker.com/reference/cli/docker/container/update/
+
+## I/O
+
+Get device
+```shell
+sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL
+```
+
+Will give you
+```text
+nvme0n1              476,9G                                     
+├─nvme0n1p1 vfat       512M /boot/efi                           
+└─nvme0n1p2 ext4     476,4G /
+```
+
+Locate the device and append `/dev`, eg. `/dev/nvme0n1` to get `$DEVICE`.
+
+Then add `--device-write-bps $DEVICE:$LIMIT`
+
+Compare both versions writing 1Gb to disk, limit to 50Mb/s and no limit
+```shell
+docker run -it --rm --device-write-bps /dev/nvme0n1:50Mb ubuntu /bin/bash -c "time dd if=/dev/zero of=test.out bs=1M count=1024 oflag=direct"
+docker run -it --rm ubuntu /bin/bash -c "time dd if=/dev/zero of=test.out bs=1M count=1024 oflag=direct"
+```
+
+[Source](https://stackoverflow.com/questions/36145817/how-to-limit-io-speed-in-docker-and-share-file-with-system-in-the-same-time)
 
 # Hello, world (hands-on)
 

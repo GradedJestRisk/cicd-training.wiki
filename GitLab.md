@@ -76,7 +76,7 @@ https://docs.gitlab.com/ee/ci/services/#accessing-the-services
 
 #### redis
 
-## Restart job if it fails
+### Restart job if it fails
 
 There is no retry by default.
 Use `retry` and specify 1 or 2.
@@ -86,6 +86,25 @@ https://docs.gitlab.com/ee/ci/yaml/#retry
 ### Slack notification
 
 Use application "Slack" and notify on a Slack webhook 
+
+### Docker in docker
+                            
+Sample application
+
+
+https://forum.gitlab.com/t/dind-problem/70683
+
+```shell
+*** WARNING: Service runner–project-0-concurrent-0-docker-0 probably didn’t start properly.
+ip: can’t find device ‘ip_tables’
+ip_tables 32768 0
+x_tables 53248 5 xt_conntrack,xt_MASQUERADE,xt_addrtype,nft_compat,ip_tables
+modprobe: can’t change directory to ‘/lib/modules’: No such file or directory
+mount: permission denied (are you root?)
+Could not mount /sys/kernel/security.
+AppArmor detection and --privileged mode might break.
+mount: permission denied (are you root?)
+```
 
 ## Workflow
 Monorepo
@@ -119,6 +138,13 @@ glab mr list
 ```
 
 ## UI
+
+### Search
+
+Search all `json` files containing `max_connections`
+```text
+max_connections file:\.json$
+```
 
 ### Diff between tags
 
