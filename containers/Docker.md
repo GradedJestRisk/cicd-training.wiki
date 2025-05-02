@@ -15,6 +15,10 @@ Overview:
 -   install [Follow this](https://docs.docker.com/docker-for-windows/install/)
 -   check `docker run hello-world`
 
+### WSL
+
+https://dev.to/bowmanjd/install-docker-on-windows-wsl-without-docker-desktop-34m9
+
 ## Linux
 
 3 ways:
