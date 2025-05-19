@@ -77,7 +77,16 @@ https://docs.github.com/en/search-github/github-code-search/understanding-github
 ### Diff
 
 
-## CLI
+## CI
+
+## Templates
+
+### NodeJs
+
+### Java
+
+#### Maven
+https://github.com/OpenLiberty/ci.maven/pull/1622/files#diff-5dbf1a803ecc13ff945a08ed3eb09149a83615e83f15320550af8e3a91976446
 
 ## Action
 
