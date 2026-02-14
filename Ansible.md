@@ -2,9 +2,12 @@
 
 ## Overview
 
+[Doc](https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html#installing-ansible)
+
 Ansible is an automation tool :
 - that run command; 
-- on remote hosts (target);
+- from a host, called the control node;
+- on remote hosts (target), called managed nodes;
 - using SSH.
 
 It does not require a client to be installed on the target.
