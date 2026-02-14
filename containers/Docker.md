@@ -56,6 +56,9 @@ systemctl status docker
 ```
 
 [Uninstall](https://docs.docker.com/engine/install/ubuntu/#prerequisites) all distributions Docker versions.
+```shell
+sudo apt remove docker.io docker-compose docker-compose-v2 docker-doc podman-docker containerd runc
+```
 
 Uninstall snap version.
 ```shell
