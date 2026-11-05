@@ -2,7 +2,7 @@
 
 Architecture:
 -   Docker Command Line Interface (CLI) / Client
--   Docker machine / server / daemon[Cloud.mediawiki](../Cloud.mediawiki)
+-   Docker machine / server / daemon[Cloud.mediawiki](../paas/Cloud.mediawiki)
 -   Docker registry (eg: DockerHub)
 -   Docker image
 -   Docker container
